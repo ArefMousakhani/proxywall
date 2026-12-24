@@ -78,7 +78,7 @@ class Service:
     # -- packets (own thread, the only writer of the NAT table) ------------------------------------------
 
     def packet_loop(self):
-        checked, expired, reported = 0, time.monotonic(), 0.0
+        checked, rejected, expired, reported = 0, 0, time.monotonic(), 0.0
         try:
             while not self.closing:
                 self.beat = now = time.monotonic()
@@ -105,7 +105,10 @@ class Service:
                                 self.log("adapter packet with incomplete checksum, recomputing: %s" % data.hex())
                     out = self.translator.translate(data)
                     if out is not None:
-                        self.tunnel.send(out)
+                        sent = self.tunnel.send(out)
+                        if out[9] == rewrite.ICMP and rejected < 10:
+                            rejected += 1
+                            self.log("ICMP port unreachable written=%s for %s: %s" % (sent, data[:28].hex(), out.hex()))
         except BaseException:
             self.log("packet loop died, exiting\n%s" % traceback.format_exc())
             os._exit(4)

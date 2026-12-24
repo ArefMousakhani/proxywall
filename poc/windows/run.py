@@ -123,20 +123,47 @@ def probe(host=WEB, port=80, interface=None, timeout=6):
 
 
 def udp(server, port, payload, interface=None, timeout=4):
+    """One datagram on a connected socket and one recv(); what connect, send and recv each did, with timings.
+
+    The recv() is a plain blocking one, not behind select(): an ICMP port unreachable surfaces there as
+    WSAECONNRESET (10054).
+    """
     started = time.monotonic()
     result = {"reached": False}
+
+    def note(step, outcome):
+        result[step] = "%s at %.2f s" % (outcome, time.monotonic() - started)
+
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+        step = "connect"
         try:
             if interface is not None:
                 winapi.bind_to_interface(sock, interface)
-            sock.settimeout(timeout)
             sock.connect((server, port))
-            sock.send(payload)
-            data = sock.recv(4096)
-            result.update(reached=True, data=data)
+            note(step, "ok")
+            step = "send"
+            note(step, "%d bytes accepted" % sock.send(payload))
+            step, box = "recv", {}
+
+            def receive():
+                try:
+                    box["data"] = sock.recv(4096)
+                except OSError as error:
+                    box["error"] = error
+
+            thread = threading.Thread(target=receive, daemon=True)
+            thread.start()
+            thread.join(timeout)
+            if "error" in box:
+                raise box["error"]
+            if "data" not in box:
+                raise TimeoutError("timed out")
+            note(step, "%d bytes" % len(box["data"]))
+            result.update(reached=True, data=box["data"])
         except OSError as error:
+            note(step, repr(error))
             result["error"] = repr(error)
-    result["seconds"] = round(time.monotonic() - started, 2)
+        result["seconds"] = round(time.monotonic() - started, 2)
     return result
 
 
@@ -231,7 +258,7 @@ class Context:
         self.capture = self.control5 = None
         self.log("physical interface %s" % self.physical)
 
-    def call(self, name, timeout=40, **args):
+    def call(self, command, /, timeout=40, **args):
         """One command over the service's control pipe."""
         box = {}
 
@@ -247,7 +274,7 @@ class Context:
                             raise
                         time.sleep(0.1)
                 with pipe:
-                    pipe.write(json.dumps(dict(args, cmd=name)).encode() + b"\n")
+                    pipe.write(json.dumps(dict(args, cmd=command)).encode() + b"\n")
                     data = b""
                     while not data.endswith(b"\n"):
                         chunk = pipe.read(65536)
@@ -262,9 +289,9 @@ class Context:
         thread.start()
         thread.join(timeout)
         if "reply" not in box:
-            raise OSError("control command %s: %r" % (name, box.get("error", "timed out")))
+            raise OSError("control command %s: %r" % (command, box.get("error", "timed out")))
         if not box["reply"].get("ok"):
-            raise OSError("control command %s failed: %s" % (name, box["reply"].get("error")))
+            raise OSError("control command %s failed: %s" % (command, box["reply"].get("error")))
         return box["reply"]
 
     def ensure_service(self):
@@ -279,6 +306,11 @@ class Context:
             cleanup.command(self.log, ["netsh", "advfirewall", "firewall", "add", "rule",
                                        "name=" + cleanup.FIREWALL_RULE, "dir=in", "action=allow",
                                        "program=" + sys.executable, "enable=yes", "profile=any"])
+            # The ICMP port unreachable the packet loop writes belongs to no program.
+            cleanup.command(self.log, ["netsh", "advfirewall", "firewall", "add", "rule",
+                                       "name=" + cleanup.FIREWALL_RULE, "dir=in", "action=allow",
+                                       "protocol=icmpv4:3,3", "enable=yes", "profile=any"])
+            cleanup.command(self.log, ["netsh", "advfirewall", "show", "allprofiles", "state"])
         cleanup.wait_stopped()
         winapi.service_start(cleanup.SERVICE)
         deadline = time.monotonic() + 90
@@ -466,8 +498,10 @@ def capture_stop(ctx, path):
     code, output = cleanup.command(ctx.log, ["pktmon", "etl2txt", path, "--out", text], timeout=60)
     if code:
         raise Unproven("pktmon etl2txt: %s %s" % (code, output))
-    with open(text, encoding="utf-8", errors="replace") as stream:
-        lines = stream.read().splitlines()
+    with open(text, "rb") as stream:
+        raw = stream.read()
+    encoding = "utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8"  # pktmon writes UTF-16
+    lines = raw.decode(encoding, errors="replace").splitlines()
     pattern = re.compile(r"([0-9A-Fa-f:.]+)\.(\d+|domain) > ([0-9A-Fa-f:.]+)\.(\d+|domain)\b")
     found = []
     for line in lines:
@@ -475,7 +509,9 @@ def capture_stop(ctx, path):
         if match and ({match.group(2), match.group(4)} & {"53", "domain"}):
             if not (match.group(1).startswith("192.0.2.") or match.group(3).startswith("192.0.2.")):
                 found.append(match.group(0))
-    ctx.log("pktmon: %d lines, %d port 53 outside the adapter; sample %s" % (len(lines), len(found), lines[:8]))
+    ctx.log("pktmon: %s, %d lines, %d port 53 outside the adapter" % (encoding, len(lines), len(found)))
+    for line in lines[:40] + [line for line in lines[40:] if " > " in line][:20]:
+        ctx.log("pktmon| " + line[:300])
     return found, len(lines)
 
 
@@ -627,6 +663,12 @@ def proof10(ctx):
                     "other loopback works": evidence["other_port"]["reached"]}, evidence)
 
 
+def icmp_statistics(ctx):
+    """The system's ICMPv4 counters: whether the stack received a destination-unreachable at all."""
+    _code, output = cleanup.command(ctx.log, ["netstat", "-s", "-p", "icmp"])
+    return [" ".join(line.split()) for line in output.splitlines() if "Unreachable" in line or "Errors" in line]
+
+
 def proof9(ctx):
     ctx.unprotect()
     evidence = {"control_tcp": probe(), "control_udp443": quic_probe()}
@@ -634,7 +676,11 @@ def proof9(ctx):
     cases = {}
     with ctx.stretch(evidence):
         ctx.protect()
+        before = ctx.call("status")["counters"]["rejected-udp"], icmp_statistics(ctx)
         cases["udp443_service_alive"] = quic_probe()
+        evidence["udp443_alive_trace"] = {
+            "rejected_udp_before_after": [before[0], ctx.call("status")["counters"]["rejected-udp"]],
+            "icmp_before": before[1], "icmp_after": icmp_statistics(ctx)}
     with ctx.stretch(evidence):
         ctx.call("stall")
         time.sleep(0.6)
@@ -651,7 +697,11 @@ def proof9(ctx):
         cases["tcp_bound_service_dead"] = probe(interface=ctx.index, timeout=30)
         winapi.wfp_remove()
     evidence["cases"] = cases
-    checks = {name + " fails fast": not case["reached"] and case["seconds"] < FAST for name, case in cases.items()}
+    checks = {}
+    for name, case in cases.items():
+        good = not case["reached"] and case["seconds"] < FAST
+        checks[name + " fails fast"] = good
+        ctx.results.add("9-" + name, "pass" if good else "fail", case, case["seconds"])  # one line each in the summary
     checks["stalled service exits"] = evidence["stalled_service_exited"]
     if not evidence["control_udp443"]["reached"]:
         evidence["note"] = "no QUIC answer without the filters, so the UDP cases rest on the error and time only"

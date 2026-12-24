@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>ProxyWall: اتصال کل سیستم لینوکس به پروکسی، با کیل‌سوییچ</title>
+<meta name="description" content="همه‌ی ترافیک لینوکس را از پروکسی رد کنید. پروکسی SOCKS5 و HTTP، سرورهای SSH، VLESS، VMess، Trojan و Shadowsocks. فایروال و کیل‌سوییچ، بدون نشت DNS.">
+<link rel="canonical" href="https://arefmousakhani.github.io/proxywall/fa/">
+<link rel="alternate" hreflang="en" href="https://arefmousakhani.github.io/proxywall/">
+<link rel="alternate" hreflang="fa" href="https://arefmousakhani.github.io/proxywall/fa/">
+<link rel="alternate" hreflang="x-default" href="https://arefmousakhani.github.io/proxywall/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProxyWall">
+<meta property="og:title" content="ProxyWall: اتصال کل سیستم لینوکس به پروکسی، با کیل‌سوییچ">
+<meta property="og:description" content="همه‌ی ترافیک لینوکس را از پروکسی رد کنید. پروکسی SOCKS5 و HTTP، سرورهای SSH، VLESS، VMess، Trojan و Shadowsocks. فایروال و کیل‌سوییچ، بدون نشت DNS.">
+<meta property="og:url" content="https://arefmousakhani.github.io/proxywall/fa/">
+<meta property="og:image" content="https://arefmousakhani.github.io/proxywall/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ProxyWall: اتصال کل سیستم لینوکس به پروکسی، با کیل‌سوییچ">
+<meta name="twitter:description" content="همه‌ی ترافیک لینوکس را از پروکسی رد کنید. پروکسی SOCKS5 و HTTP، سرورهای SSH، VLESS، VMess، Trojan و Shadowsocks. فایروال و کیل‌سوییچ، بدون نشت DNS.">
+<meta name="twitter:image" content="https://arefmousakhani.github.io/proxywall/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ProxyWall",
+  "description": "همه‌ی ترافیک لینوکس را از پروکسی رد کنید. پروکسی SOCKS5 و HTTP، سرورهای SSH، VLESS، VMess، Trojan و Shadowsocks. فایروال و کیل‌سوییچ، بدون نشت DNS.",
+  "inLanguage": "fa",
+  "operatingSystem": "Linux",
+  "applicationCategory": "NetworkApplication",
+  "softwareVersion": "@VERSION@",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "license": "https://github.com/ArefMousakhani/proxywall/blob/main/LICENSE",
+  "downloadUrl": "https://github.com/ArefMousakhani/proxywall/releases/latest",
+  "screenshot": "https://arefmousakhani.github.io/proxywall/img/connected.png",
+  "url": "https://arefmousakhani.github.io/proxywall/fa/",
+  "sameAs": [
+    "https://github.com/ArefMousakhani/proxywall"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fa",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "چطور در لینوکس کل سیستم را از یک پروکسی SOCKS5 رد کنم؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "برنامه‌ی ProxyWall را نصب کنید، آدرس پروکسی را وارد کنید و دکمه‌ی اتصال را بزنید. فایروال همه‌ی برنامه‌ها را می‌گیرد و لازم نیست برای هیچ برنامه‌ای جدا چیزی تنظیم کنید."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "با سرورهای VLESS، VMess، Trojan، Shadowsocks یا SSH کار می‌کند؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "بله، مستقیم: لینک سرور را بچسبانید یا فرم SSH را پر کنید. برای لینک‌ها باید برنامه‌ی Xray روی سیستم نصب باشد."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "با برنامه‌های دیگر مثل sing-box، NekoRay یا ssh -D کار می‌کند؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "بله. هر برنامه‌ای که یک پورت SOCKS5 یا HTTP بدهد کار می‌کند. اگر آن برنامه روی همین کامپیوتر اجرا می‌شود، آدرس IP سرورِ راه دورش را به فهرست استثنا اضافه کنید."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "آیا ProxyWall یک VPN است؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "نه. خودش چیزی را رمز نمی‌کند و فقط TCP و DNS را می‌برد، نه همه‌ی ترافیک IP را. دو چیزی را که مردم معمولاً از یک VPN می‌خواهند به پروکسی می‌دهد: گرفتن کل سیستم و کیل‌سوییچ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "وقتی پروکسی قطع شود چه می‌شود؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "اتصال‌ها فوراً خطا می‌دهند و تا وقتی پروکسی دوباره جواب ندهد بسته می‌مانند. ترافیک هیچ‌وقت مستقیم فرستاده نمی‌شود."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "می‌توانم مطمئن شوم هیچ‌وقت با IP یک کشور خاص دیده نمی‌شوم؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "بله: آن کشور را در بخش Blocked countries اضافه کنید. تا وقتی کشورِ خروجی معلوم نشده ترافیک نگه داشته می‌شود، و تا وقتی آن کشور در فهرست شماست بسته می‌ماند. ضمانت دقیق و محدودیت‌هایش در بخش Blocked countries فایل README.md آمده است."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "بعضی سایت‌ها می‌توانند از پروکسی رد نشوند؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "بله: دامنه (مثل *.ir)، آدرس یا شبکه را به فهرست استثنا اضافه کنید."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "روی GNOME، KDE و Wayland کار می‌کند؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "سرویس و خط فرمان همه‌جا کار می‌کنند. پنجره با GTK 3 ساخته شده و روی هر دسکتاپی اجرا می‌شود؛ آیکون کنار ساعت به XApp (در Cinnamon، MATE و Xfce) یا پشتیبانی AppIndicator نیاز دارد."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="wrap top">
+<a class="brand" href="./"><img src="../favicon.svg" width="36" height="36" alt="ProxyWall"><span dir="ltr">ProxyWall</span></a>
+<nav>
+<a href="../" lang="en" hreflang="en"><span dir="ltr">English</span></a> | <span aria-current="page">فارسی</span>
+<a href="https://github.com/ArefMousakhani/proxywall">کد منبع در <span dir="ltr">GitHub</span></a>
+</nav>
+</header>
+<main class="wrap">
+<section class="hero">
+<h1>اتصال کل سیستم لینوکس به پروکسی <span dir="ltr">SOCKS5</span> یا <span dir="ltr">HTTP</span>، با کیل‌سوییچ</h1>
+<p class="lead">همه‌ی ترافیک لینوکس را از یک پروکسی <code>SOCKS5</code> یا <code>HTTP</code> رد کنید و هیچ‌وقت بدون پروکسی به اینترنت وصل نشوید.</p>
+<p class="actions">
+<a class="button primary" href="https://github.com/ArefMousakhani/proxywall/releases/latest">دانلود <span dir="ltr">(.deb)</span></a>
+<a class="button" href="https://github.com/ArefMousakhani/proxywall/blob/main/README.fa.md">راهنمای کامل</a>
+</p>
+<p class="small"><span dir="ltr">@VERSION@</span> · مجوز <span dir="ltr">MIT</span> · رایگان</p>
+<img src="../img/connected.png" width="920" height="720" alt="پروکسی‌وال وصل است: وضعیت، نقشه و فهرست سرورها با نتیجه‌ی تست">
+</section>
+
+<section>
+<h2>این برنامه چه مشکلی را حل می‌کند؟</h2>
+<p>شما پروکسی دارید، نه <code>VPN</code>، و می‌خواهید کل کامپیوتر از آن استفاده کند:</p>
+<ul>
+<li>تنظیم پروکسیِ دسکتاپ را خیلی از برنامه‌ها نادیده می‌گیرند (ترمینال، <code>apt</code>، بازی‌ها، برنامه‌های <code>Go</code>).</li>
+<li>ابزارهایی مثل <code>proxychains</code> فقط برای یک دستور کار می‌کنند.</li>
+<li>وقتی پروکسی قطع می‌شود، برنامه‌ها بی‌صدا مستقیم وصل می‌شوند و <code>IP</code> واقعی شما دیده می‌شود.</li>
+<li>درخواست‌های <code>DNS</code> به سرور محلی می‌روند و نام سایت‌ها لو می‌رود.</li>
+<li>بعضی سایت‌ها (مثل سایت‌های داخلی <code>.ir</code>) نباید از پروکسی رد شوند.</li>
+</ul>
+<p>برنامه‌ی <code>ProxyWall</code> همه‌ی این‌ها را با یک دکمه حل می‌کند.</p>
+<h3>جایگزینی برای <span dir="ltr">proxychains</span>، <span dir="ltr">redsocks</span> و <span dir="ltr">tun2socks</span></h3>
+<div class="scroll" tabindex="0" role="region" aria-label="جدول مقایسه">
+<table>
+<thead><tr><td></td><th scope="col">کل سیستم</th><th scope="col">کیل‌سوییچ</th><th scope="col"><span dir="ltr">DNS</span> از راه پروکسی</th><th scope="col">استثنا با نام دامنه</th><th scope="col">برنامه‌ی دسکتاپ</th></tr></thead>
+<tbody>
+<tr><th scope="row">تنظیم پروکسیِ دسکتاپ</th><td>تا حدی</td><td>ندارد</td><td>بسته به برنامه</td><td>دارد</td><td>دارد</td></tr>
+<tr><th scope="row"><code>proxychains</code></th><td>فقط یک دستور</td><td>ندارد</td><td>دارد</td><td>فقط با آدرس</td><td>ندارد</td></tr>
+<tr><th scope="row"><code>redsocks</code> و نوشتن <code>iptables</code> با دست</th><td>دارد</td><td>دستی</td><td>دستی</td><td>ندارد</td><td>ندارد</td></tr>
+<tr><th scope="row"><code>tun2socks</code> و مسیریابی دستی</th><td>دارد</td><td>دستی</td><td>دستی</td><td>ندارد</td><td>ندارد</td></tr>
+<tr><th scope="row"><strong><span dir="ltr">ProxyWall</span></strong></th><td><strong>دارد</strong></td><td><strong>دارد، همیشه بسته می‌ماند</strong></td><td><strong>دارد</strong></td><td><strong>دارد</strong></td><td><strong>دارد</strong></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>امکانات</h2>
+<div class="grid">
+<article><h3>کل سیستم</h3><p>لازم نیست برای هر برنامه جدا پروکسی تنظیم کنید.</p></article>
+<article><h3>فایروال و کیل‌سوییچ</h3><p>اگر پروکسی یا خودِ برنامه از کار بیفتد، ترافیک بسته می‌شود و مستقیم نمی‌رود.</p></article>
+<article><h3>حالت همیشه‌روشن</h3><p>با روشن کردن کلید <code>Firewall</code>، تا وقتی وصل نیستید اینترنت بسته است؛ حتی بعد از ری‌استارت.</p></article>
+<article><h3>بدون نشت <code>DNS</code></h3><p>نام سایت‌ها را خودِ پروکسی پیدا می‌کند.</p></article>
+<article><h3>فهرست استثنا</h3><p>دامنه (<code>*.ir</code>)، یک <code>IP</code>، یا یک شبکه (<code>10.1.0.0/16</code>) که باید مستقیم بروند.</p></article>
+<article><h3>اتصال‌های باز</h3><p>نشان می‌دهد برنامه‌های شما همین حالا به کدام سایت‌ها وصل‌اند؛ هر سایت یک سطر. دکمه‌ی <code>Exclude</code> آن سایت را به فهرست استثنا اضافه و ذخیره می‌کند.</p></article>
+<article><h3>ظاهر روشن و تیره</h3><p>ظاهر برنامه روشن و تیره دارد. به‌طور پیش‌فرض از تنظیم سیستم پیروی می‌کند.</p></article>
+<article><h3>پروکسی <code>SOCKS5</code> و <code>HTTP</code></h3><p>با نام کاربری و رمز اختیاری.</p></article>
+<article><h3>سرورهای <code>SSH</code>، <code>VLESS</code>، <code>VMess</code>، <code>Trojan</code> و <code>Shadowsocks</code></h3><p>برای <code>SSH</code> نام کاربری و رمز یا کلید می‌دهید؛ برای بقیه لینک سرور (<code>vless://</code>، <code>vmess://</code>، <code>trojan://</code>، <code>ss://</code>) را در بخش <code>LINK</code> می‌چسبانید. برای این چهار مورد باید برنامه‌ی <code>Xray</code> روی سیستم نصب باشد.</p></article>
+<article><h3>چند سرور و تست</h3><p>هر تعداد سرور که بخواهید ذخیره می‌کنید (چند لینک را یک‌جا با <code>Paste links</code> اضافه کنید) و با یک کلیک یکی را انتخاب می‌کنید. دکمه‌ی <code>Test all</code> برای هر سرور پینگ و رسیدن به اینترنت (صفحه‌ی کوچک <code>Google</code>) را نشان می‌دهد. وقتی وصل هستید، هم تأخیر تا سرور و هم تأخیر تا اینترنت دیده می‌شود.</p></article>
+<article><h3>بستن کشورها</h3><p>کشورهایی را انتخاب می‌کنید که ترافیک هیچ‌وقت نباید از آن‌ها بیرون برود (مثلاً ایران). تا وقتی کشورِ خروجی بررسی نشده چیزی فرستاده نمی‌شود، و اگر <code>IP</code> بیرونی به یکی از آن کشورها برود یا کشورش معلوم نباشد، همه‌چیز بسته می‌شود. جزئیات و محدودیت‌ها در بخش <a href="https://github.com/ArefMousakhani/proxywall/blob/main/README.md#blocked-countries"><code>Blocked countries</code></a> فایل <code>README.md</code> آمده است.</p></article>
+<article><h3>نمایش محل خروج</h3><p>پرچم کشور، شهر، یک نقشه‌ی کوچک، مختصات <code>IP</code> بیرونی و ساعت همان‌جا با نام منطقه‌ی زمانی‌اش در پنجره دیده می‌شود. وقتی وصل هستید، آیکون کنار ساعت هم پرچم همان کشور با قاب سبز می‌شود.</p></article>
+<article><h3>پنجره‌ی ساده، آیکون کنار ساعت، و دستور خط فرمان</h3></article>
+</div>
+</section>
+
+<section>
+<h2>نصب</h2>
+<p>نیازمندی‌ها: لینوکسِ دارای <code>systemd</code>، پایتون ۳٫۱۰ به بالا، <code>nftables</code> و <code>GTK 3</code>. روی <code>Linux Mint 22</code> ساخته و آزمایش شده است.</p>
+<p>فایل <code>.deb</code> را از <a href="https://github.com/ArefMousakhani/proxywall/releases/latest">آخرین نسخه</a> بگیرید و نصب کنید:</p>
+<pre dir="ltr" tabindex="0"><code>sudo apt install ./proxywall_@VERSION@_all.deb</code></pre>
+<p>یا از روی کد بسازید:</p>
+<pre dir="ltr" tabindex="0"><code>git clone https://github.com/ArefMousakhani/proxywall.git
+cd proxywall
+make deb
+sudo apt install ./dist/proxywall_@VERSION@_all.deb</code></pre>
+</section>
+
+<section>
+<h2>تصویرها</h2>
+<div class="shots">
+<figure><img src="../img/country-blocked.png" width="920" height="720" alt="بستن کشورها" loading="lazy"><figcaption>بستن کشورها</figcaption></figure>
+<figure><img src="../img/server-link.png" width="920" height="720" alt="لینک سرور را در بخش LINK می‌چسبانید." loading="lazy"><figcaption>لینک سرور را در بخش <span dir="ltr">LINK</span> می‌چسبانید.</figcaption></figure>
+<figure><img src="../img/connected-light.png" width="920" height="720" alt="ظاهر برنامه روشن و تیره دارد." loading="lazy"><figcaption>ظاهر برنامه روشن و تیره دارد.</figcaption></figure>
+<figure class="tray"><img src="../img/tray.png" width="380" height="68" alt="وقتی وصل هستید، آیکون کنار ساعت هم پرچم همان کشور با قاب سبز می‌شود." loading="lazy"><figcaption>وقتی وصل هستید، آیکون کنار ساعت هم پرچم همان کشور با قاب سبز می‌شود.</figcaption></figure>
+</div>
+</section>
+
+<section class="faq" id="faq">
+<h2>پرسش‌های پرتکرار</h2>
+<h3>چطور در لینوکس کل سیستم را از یک پروکسی <span dir="ltr">SOCKS5</span> رد کنم؟</h3>
+<p>برنامه‌ی <span dir="ltr">ProxyWall</span> را نصب کنید، آدرس پروکسی را وارد کنید و دکمه‌ی اتصال را بزنید. فایروال همه‌ی برنامه‌ها را می‌گیرد و لازم نیست برای هیچ برنامه‌ای جدا چیزی تنظیم کنید.</p>
+<h3>با سرورهای <span dir="ltr">VLESS</span>، <span dir="ltr">VMess</span>، <span dir="ltr">Trojan</span>، <span dir="ltr">Shadowsocks</span> یا <span dir="ltr">SSH</span> کار می‌کند؟</h3>
+<p>بله، مستقیم: لینک سرور را بچسبانید یا فرم <span dir="ltr">SSH</span> را پر کنید. برای لینک‌ها باید برنامه‌ی <span dir="ltr">Xray</span> روی سیستم نصب باشد.</p>
+<h3>با برنامه‌های دیگر مثل <span dir="ltr">sing-box</span>، <span dir="ltr">NekoRay</span> یا <code>ssh -D</code> کار می‌کند؟</h3>
+<p>بله. هر برنامه‌ای که یک پورت <span dir="ltr">SOCKS5</span> یا <span dir="ltr">HTTP</span> بدهد کار می‌کند. اگر آن برنامه روی همین کامپیوتر اجرا می‌شود، آدرس <span dir="ltr">IP</span> سرورِ راه دورش را به فهرست استثنا اضافه کنید.</p>
+<h3>آیا <span dir="ltr">ProxyWall</span> یک <span dir="ltr">VPN</span> است؟</h3>
+<p>نه. خودش چیزی را رمز نمی‌کند و فقط <span dir="ltr">TCP</span> و <span dir="ltr">DNS</span> را می‌برد، نه همه‌ی ترافیک <span dir="ltr">IP</span> را. دو چیزی را که مردم معمولاً از یک <span dir="ltr">VPN</span> می‌خواهند به پروکسی می‌دهد: گرفتن کل سیستم و کیل‌سوییچ.</p>
+<h3>وقتی پروکسی قطع شود چه می‌شود؟</h3>
+<p>اتصال‌ها فوراً خطا می‌دهند و تا وقتی پروکسی دوباره جواب ندهد بسته می‌مانند. ترافیک هیچ‌وقت مستقیم فرستاده نمی‌شود.</p>
+<h3>می‌توانم مطمئن شوم هیچ‌وقت با <span dir="ltr">IP</span> یک کشور خاص دیده نمی‌شوم؟</h3>
+<p>بله: آن کشور را در بخش <span dir="ltr">Blocked countries</span> اضافه کنید. تا وقتی کشورِ خروجی معلوم نشده ترافیک نگه داشته می‌شود، و تا وقتی آن کشور در فهرست شماست بسته می‌ماند. ضمانت دقیق و محدودیت‌هایش در بخش <span dir="ltr">Blocked countries</span> فایل <code>README.md</code> آمده است.</p>
+<h3>بعضی سایت‌ها می‌توانند از پروکسی رد نشوند؟</h3>
+<p>بله: دامنه (مثل <code>*.ir</code>)، آدرس یا شبکه را به فهرست استثنا اضافه کنید.</p>
+<h3>روی <span dir="ltr">GNOME</span>، <span dir="ltr">KDE</span> و <span dir="ltr">Wayland</span> کار می‌کند؟</h3>
+<p>سرویس و خط فرمان همه‌جا کار می‌کنند. پنجره با <span dir="ltr">GTK 3</span> ساخته شده و روی هر دسکتاپی اجرا می‌شود؛ آیکون کنار ساعت به <span dir="ltr">XApp</span> (در <span dir="ltr">Cinnamon</span>، <span dir="ltr">MATE</span> و <span dir="ltr">Xfce</span>) یا پشتیبانی <span dir="ltr">AppIndicator</span> نیاز دارد.</p>
+</section>
+</main>
+<footer class="wrap">
+<p><a href="https://github.com/ArefMousakhani/proxywall/blob/main/LICENSE">مجوز <span dir="ltr">MIT</span></a></p>
+<ul>
+<li><a href="https://github.com/ArefMousakhani/proxywall/blob/main/README.fa.md"><span dir="ltr">README</span></a></li>
+<li><a href="https://github.com/ArefMousakhani/proxywall/blob/main/docs/CONFIGURATION.md">تنظیمات</a></li>
+<li><a href="https://github.com/ArefMousakhani/proxywall/blob/main/docs/TROUBLESHOOTING.md">رفع اشکال</a></li>
+<li><a href="#faq">پرسش‌های پرتکرار</a></li>
+<li><a href="https://github.com/ArefMousakhani/proxywall/blob/main/SECURITY.md"><span dir="ltr">SECURITY</span></a></li>
+<li><a href="https://github.com/ArefMousakhani/proxywall/blob/main/CHANGELOG.md"><span dir="ltr">CHANGELOG</span></a></li>
+<li><a href="https://github.com/ArefMousakhani/proxywall/releases"><span dir="ltr">Releases</span></a></li>
+<li><a href="https://github.com/ArefMousakhani/proxywall/issues"><span dir="ltr">Issues</span></a></li>
+</ul>
+</footer>
+</body>
+</html>

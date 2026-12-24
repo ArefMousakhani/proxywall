@@ -32,6 +32,11 @@ renders every state to `docs/images/` without opening a window.
 `proxywall/geodata.py` (country table, time zones, map grid) and `data/flags/` are generated:
 see the headers of `tools/gen_geodata.py` and `tools/gen_flags.py`.
 
+## Website
+
+The project's website (<https://arefmousakhani.github.io/proxywall/>) is the static pages in `site/`; `make site`
+builds it into `dist/site`, and the *Website* workflow publishes it to the `gh-pages` branch.
+
 ## Rules of the house
 
 - **Fail closed.** No change may add a path where traffic leaves directly

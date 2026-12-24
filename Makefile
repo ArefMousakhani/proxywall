@@ -1,7 +1,7 @@
 PYTHON ?= python3
 DEV_DIR ?= $(CURDIR)/.dev
 
-.PHONY: test integration deb run-dev screenshots clean
+.PHONY: test integration deb run-dev screenshots site clean
 
 test:
 	$(PYTHON) -m unittest tests.test_units tests.test_daemon tests.test_engine
@@ -22,6 +22,9 @@ run-dev:
 
 screenshots:
 	$(PYTHON) tools/screenshots.py docs/images
+
+site:
+	$(PYTHON) tools/build_site.py dist/site
 
 clean:
 	rm -rf dist $(DEV_DIR)

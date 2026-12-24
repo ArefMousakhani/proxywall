@@ -645,8 +645,8 @@ class Panel:
         info = _card()
         info.set_margin_top(12)
         self.values = {}
-        for key, title in (("proxy", "Server"), ("ip", "IP address"), ("latency", "Server latency"),
-                           ("internet", "Internet")):
+        for key, title in (("proxy", "Server"), ("ip", "IP address"), ("time", "Local time"),
+                           ("latency", "Server latency"), ("internet", "Internet")):
             row = Gtk.Box(spacing=12)
             row.pack_start(_label(title, "pw-key"), False, False, 0)
             value = _label("—", "pw-value", 1.0, selectable=True)
@@ -1321,6 +1321,7 @@ class Panel:
         self._apply_state("stopped", detail=detail)
         for value in self.values.values():
             value.set_text("—")
+        self.values["time"].set_tooltip_text(None)
         self._render_servers({"state": "stopped"})
         self._render_connections({"state": "stopped"})
         self._render_location({}, "stopped")
@@ -1346,6 +1347,7 @@ class Panel:
         if ip and status.get("country"):
             ip = f"{ip}  ·  {status['country']}"
         self.values["ip"].set_text(ip or "—")
+        self._render_local_time(status)
         latency = status.get("latency_ms")
         self.values["latency"].set_text(f"{latency} ms" if latency is not None and state == "connected" else "—")
         internet = "—"
@@ -1386,6 +1388,19 @@ class Panel:
         else:
             self.footer.set_text("")
         self._last_stats = (now, stats["up"], stats["down"])
+
+    def _render_local_time(self, status):
+        clock = geo.local_time(status.get("timezone"))
+        text, tooltip = "—", None
+        if clock:
+            when, offset = clock
+            text = f"{when:%H:%M}  ·  {status['timezone']}"
+            tooltip = f"The time where your traffic comes out: {when:%Y-%m-%d %H:%M}, {offset}"
+            if not status.get("timezone_exact"):
+                text = "≈ " + text
+                tooltip += ". This country has more than one time: this is the capital's"
+        self.values["time"].set_text(text)
+        self.values["time"].set_tooltip_text(tooltip)
 
     def _render_location(self, status, state):
         connected = state in ("connected", "country_blocked")

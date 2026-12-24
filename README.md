@@ -60,7 +60,7 @@ ProxyWall fixes all five with one switch.
 - **VLESS, VMess, Trojan and Shadowsocks** servers from a share link (`vless://`, `vmess://`, `trojan://`, `ss://`), including TLS, REALITY, XTLS-Vision, WebSocket, gRPC, HTTPUpgrade and XHTTP, through [Xray](https://github.com/XTLS/Xray-core).
 - **Small and auditable.** Pure Python standard library plus `nftables`; no bundled binaries. The privileged service runs with a single capability inside a systemd sandbox.
 - **Block exit countries.** Pick the countries your traffic must never come out in. Nothing is sent until the exit has been checked, and if the proxy starts coming out in one of them (or its country cannot be checked), everything is blocked at once.
-- **See where you come out.** The window shows the country flag, city, a small world map and the coordinates of your public IP; the tray icon turns into that country's flag while you are connected.
+- **See where you come out.** The window shows the country flag, city, a small world map, the coordinates of your public IP, and the local time there with its time zone; the tray icon turns into that country's flag while you are connected.
 - **Many servers, one click.** Save as many servers as you like (paste a whole list of links at once), click the one to use, and switch while connected.
 - **Test before you use.** For every saved server: ping to the server, and whether a small page (Google's by default) can be fetched through it, with the time it took. Nothing is connected or switched by a test.
 - **Two latencies while connected:** to the server, and through it to the internet.
@@ -73,7 +73,7 @@ Requirements: a systemd-based distribution with Python ≥ 3.10, `nftables` and 
 **From a release (Debian, Ubuntu, Linux Mint):** download `proxywall_<version>_all.deb` from the [latest release](https://github.com/ArefMousakhani/proxywall/releases/latest), then
 
 ```sh
-sudo apt install ./proxywall_1.4.0_all.deb
+sudo apt install ./proxywall_1.5.0_all.deb
 ```
 
 **From source:**
@@ -82,7 +82,7 @@ sudo apt install ./proxywall_1.4.0_all.deb
 git clone https://github.com/ArefMousakhani/proxywall.git
 cd proxywall
 make deb
-sudo apt install ./dist/proxywall_1.4.0_all.deb
+sudo apt install ./dist/proxywall_1.5.0_all.deb
 ```
 
 `apt` pulls in the few dependencies (`python3-gi`, `nftables`, …), starts the `proxywall` service and adds **ProxyWall** to the application menu (*Internet* category).
@@ -265,7 +265,7 @@ The service and the command line work everywhere. The window is GTK 3 and runs o
 - The service (`proxywalld`) runs as root with **only `CAP_NET_ADMIN`**, under systemd sandboxing (`ProtectSystem=strict`, `NoNewPrivileges`, system-call filter, no access to `/home`).
 - It is controlled over a Unix socket. Root and regular login accounts may use it; system and service accounts may not. See [SECURITY.md](SECURITY.md).
 - The proxy password, share link and SSH private key are stored in `/var/lib/proxywall/config.json`, readable by root only, and are never sent back to the interface.
-- The public IP shown in the window is fetched through the proxy from `https://www.cloudflare.com/cdn-cgi/trace`, and its city and coordinates from `https://ipwho.is/`. Both requests travel through the proxy, so those services see the proxy's address, not yours. Set `geo_url` to an empty value to skip the second one (the map then shows the capital of the country), or `ip_check_url` to turn both off.
+- The public IP shown in the window is fetched through the proxy from `https://www.cloudflare.com/cdn-cgi/trace`, and its city, coordinates and time zone from `https://ipwho.is/`. Both requests travel through the proxy, so those services see the proxy's address, not yours. Set `geo_url` to an empty value to skip the second one (the map then shows the capital of the country), or `ip_check_url` to turn both off.
 
 ## Troubleshooting
 

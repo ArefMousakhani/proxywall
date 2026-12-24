@@ -13,10 +13,12 @@ import struct
 import subprocess
 import tempfile
 import unittest
+import zoneinfo
+from datetime import datetime, timezone
 
-from proxywall import config, dnsmsg, firewall, geo, links, monitor, tproxy, upstream
+from proxywall import config, dnsmsg, firewall, geo, geodata, links, monitor, tproxy, upstream
 from proxywall.fakeip import FakeIPPool
-from proxywall.geodata import COUNTRIES, LAND
+from proxywall.geodata import COUNTRIES, LAND, SEVERAL_TIMES, TIMEZONES
 from proxywall.gui import theme
 from proxywall.monitor import parse_ip_reply
 from proxywall.rules import ExcludeRules, base_domain, is_local_name, normalize_entry, normalize_list
@@ -529,11 +531,13 @@ class IpReplyTest(unittest.TestCase):
 
 class GeoTest(unittest.TestCase):
     IPWHO = json.dumps({"ip": "203.0.113.9", "success": True, "country": "Australia", "country_code": "AU",
-                        "city": "Brisbane", "latitude": -27.4679371, "longitude": 153.0280882})
+                        "city": "Brisbane", "latitude": -27.4679371, "longitude": 153.0280882,
+                        "timezone": {"id": "Australia/Brisbane", "utc": "+10:00"}})
 
     def test_reply_formats(self):
         self.assertEqual(geo.parse_reply(self.IPWHO), {
-            "ip": "203.0.113.9", "country": "AU", "city": "Brisbane", "latitude": -27.4679, "longitude": 153.0281})
+            "ip": "203.0.113.9", "country": "AU", "city": "Brisbane", "latitude": -27.4679, "longitude": 153.0281,
+            "timezone": "Australia/Brisbane"})
         ipinfo = geo.parse_reply('{"ip": "203.0.113.9", "city": "Brisbane", "country": "AU", '
                                  '"loc": "-27.4679,153.0281"}')
         self.assertEqual((ipinfo["latitude"], ipinfo["longitude"], ipinfo["country"]), (-27.4679, 153.0281, "AU"))
@@ -544,7 +548,7 @@ class GeoTest(unittest.TestCase):
         self.assertEqual((trace["country"], trace["latitude"]), ("NL", None))
 
     def test_bad_replies_are_harmless(self):
-        nothing = dict.fromkeys(("ip", "country", "city", "latitude", "longitude"))
+        nothing = dict.fromkeys(("ip", "country", "city", "latitude", "longitude", "timezone"))
         for body in ("", "<html>", "[1, 2]", '{"success": false, "ip": "203.0.113.9"}',
                      '{"status": "fail", "query": "203.0.113.9"}', '{"ip": "not an address"}'):
             self.assertEqual(geo.parse_reply(body), nothing, body)
@@ -555,6 +559,53 @@ class GeoTest(unittest.TestCase):
             self.assertEqual((reply["ip"], reply["latitude"], reply["longitude"]), ("203.0.113.9", None, None), junk)
         city = geo.parse_reply(json.dumps({"ip": "203.0.113.9", "city": "A\x1b[31m\n" + "b" * 200}))["city"]
         self.assertTrue(city.isprintable() and len(city) <= 60)
+
+    def test_time_zone_in_replies(self):
+        for zone in ('"Europe/Berlin"', '{"id": "Europe/Berlin", "utc": "+01:00"}'):
+            reply = geo.parse_reply('{"ip": "203.0.113.9", "timezone": %s}' % zone)
+            self.assertEqual(reply["timezone"], "Europe/Berlin", zone)
+        for body in ("ip=203.0.113.9\nloc=NL\n", "203.0.113.9"):
+            self.assertIsNone(geo.parse_reply(body)["timezone"], body)
+        for junk in ("../../etc/passwd", "/etc/localtime", 123, {"id": 5}, "a" * 100, "Europe/Berlin\n"):
+            reply = geo.parse_reply(json.dumps({"ip": "203.0.113.9", "timezone": junk}))
+            self.assertEqual((reply["ip"], reply["timezone"]), ("203.0.113.9", None), junk)
+
+    def test_local_time(self):
+        now = datetime(2026, 12, 24, 12, 0, tzinfo=timezone.utc)
+        for zone, clock, offset in (("Asia/Tehran", "15:30", "UTC+3:30"), ("America/New_York", "07:00", "UTC-5"),
+                                    ("Europe/London", "12:00", "UTC+0")):
+            when, text = geo.local_time(zone, now)
+            self.assertEqual((f"{when:%H:%M}", text), (clock, offset), zone)
+        for zone in (None, "", "Nowhere/Nothing", "../x", "Europe"):
+            self.assertIsNone(geo.local_time(zone, now), zone)
+
+    def test_time_zone_of_a_location(self):
+        def zone(country, found=None):
+            place = geo.describe(country, found)
+            return place["timezone"], place["timezone_exact"]
+
+        reply = geo.parse_reply('{"ip": "203.0.113.9", "timezone": "Australia/Perth"}')
+        self.assertEqual(zone("AU", reply), ("Australia/Perth", True))
+        self.assertEqual(zone("DE"), ("Europe/Berlin", True))
+        self.assertEqual(zone("US"), ("America/New_York", False))
+        self.assertEqual(zone("DE", dict(reply, timezone="Nowhere/Nothing")), ("Europe/Berlin", True))
+        self.assertEqual(zone("ZZ"), (None, False))
+        self.assertEqual(zone(None), (None, False))
+
+    def test_generated_time_zones(self):
+        known = zoneinfo.available_timezones()  # an older tz database may lack a newer name: no time is shown then
+        for code, name in TIMEZONES.items():
+            self.assertIn(code, COUNTRIES)
+            if name in known:
+                self.assertIsNotNone(geo.local_time(name), name)
+        self.assertEqual((TIMEZONES["IR"], TIMEZONES["KZ"], TIMEZONES["XK"]),
+                         ("Asia/Tehran", "Asia/Almaty", "Europe/Belgrade"))
+        self.assertIsNotNone(geo.local_time("Asia/Tehran"))
+        self.assertLessEqual(SEVERAL_TIMES, set(TIMEZONES))
+        self.assertLessEqual({"US", "RU", "AU", "CA", "BR"}, SEVERAL_TIMES)
+        self.assertFalse({"DE", "IR", "NL", "JP"} & SEVERAL_TIMES)
+        with open(geodata.__file__, encoding="utf-8") as handle:
+            self.assertLessEqual(max(len(line.rstrip("\n")) for line in handle), 120)
 
     def test_describe_and_formatting(self):
         exact = geo.describe("AU", geo.parse_reply(self.IPWHO))
@@ -633,6 +684,7 @@ class MonitorLocationTest(unittest.TestCase):
         place = watch.location()
         self.assertEqual((place["country"], place["city"], place["latitude"], place["location_exact"]),
                          ("AU", "Brisbane", -27.4679, True))
+        self.assertEqual((place["timezone"], place["timezone_exact"]), ("Australia/Brisbane", True))
         _, again = self.lookup([], watcher=watch)   # same address: not asked a second time
         self.assertEqual(again, ["http://ip.test/"])
         watch.public_ip = "198.51.100.1"            # another address: the old answer no longer applies
@@ -645,12 +697,14 @@ class MonitorLocationTest(unittest.TestCase):
             self.assertEqual(watch.public_ip, "203.0.113.9")
             self.assertEqual((place["country_name"], place["city"], place["location_exact"]), ("Australia", None, False))
             self.assertEqual((place["latitude"], place["longitude"]), COUNTRIES["AU"][1:])
+            self.assertEqual((place["timezone"], place["timezone_exact"]), (TIMEZONES["AU"], False))
 
     def test_geo_lookup_can_be_turned_off(self):
         core = type("Core", (), {"cfg": dict(config.defaults(), ip_check_url="http://ip.test/", geo_url="")})()
         watch, calls = self.lookup([], watcher=monitor.Monitor(core))
         self.assertEqual(calls, ["http://ip.test/"])
         self.assertEqual(watch.location()["country"], "AU")
+        self.assertEqual(watch.location()["timezone"], TIMEZONES["AU"])
 
     def test_one_service_can_answer_both(self):
         watch, calls = self.lookup([], ip_reply=GeoTest.IPWHO)

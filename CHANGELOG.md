@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] - 2026-12-24
+
+### Added
+
+- **Local time at the exit**: the window shows the time where your traffic comes out, with the name of its time zone, under the IP address. `proxywall status` prints it too.
+- The time zone comes from the location answer that is already being fetched; nothing new is requested. Without it, the time of the country's capital is shown, marked `≈` in countries that have more than one time.
+
 ## [1.4.0] - 2026-11-15
 
 ### Added

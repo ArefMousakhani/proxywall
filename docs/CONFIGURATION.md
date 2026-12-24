@@ -23,7 +23,7 @@ Settings are changed from the window, with the `proxywall` command, or both; the
 | `direct_dns` | `[]` | DNS servers for excluded and local names; empty = the system's |
 | `remote_dns` | `1.1.1.1` | resolver reached through the proxy for record types other than `A`/`AAAA` |
 | `ip_check_url` | Cloudflare trace URL | fetched through the proxy to show your public IP and its country; empty = never |
-| `geo_url` | `https://ipwho.is/` | asked through the proxy where that IP is (city and coordinates for the map); empty = never |
+| `geo_url` | `https://ipwho.is/` | asked through the proxy where that IP is (city, coordinates for the map and time zone); empty = never |
 | `blocked_countries` | `[]` | ISO country codes (`"IR"`); while the proxy comes out in one of them, or its country cannot be established, nothing is sent through it |
 | `country_check_seconds` | `5` | how old the last country check may be when a new connection is let through; `0` = check before every connection |
 | `tcp_port`, `dns_port` | `47201`, `47253` | local ports the firewall redirects to |
@@ -43,9 +43,9 @@ While connected, `test_url` is also fetched every 30 seconds through the server 
 The flag, the map and the coordinates describe the public IP address your traffic comes out of, not you. Two requests, both sent **through the proxy**, feed them:
 
 1. `ip_check_url` returns the address and its country (this picks the flag).
-2. `geo_url` returns the city and coordinates. It is asked again only when the address changes. Any service that answers with JSON containing `latitude`/`longitude` (or `lat`/`lon`, or `loc`) works: `https://ipwho.is/`, `https://ipinfo.io/json`, `http://ip-api.com/json`.
+2. `geo_url` returns the city, coordinates and time zone. It is asked again only when the address changes. Any service that answers with JSON containing `latitude`/`longitude` (or `lat`/`lon`, or `loc`) works: `https://ipwho.is/`, `https://ipinfo.io/json`, `http://ip-api.com/json`. The time zone is read from `timezone` (a name, or an object with `id`); any JSON that has it works. The clock shown as *Local time* is computed on this computer from the system's tz database.
 
-If `geo_url` is empty or does not answer, the map points at the capital of the country and the coordinates are prefixed with `≈`. That table is part of the package, so nothing is requested. With `ip_check_url` empty nothing is looked up at all and the location stays blank.
+If `geo_url` is empty or does not answer, the map points at the capital of the country and the coordinates are prefixed with `≈`. The local time is then that of the capital's zone, prefixed with `≈` in countries with more than one time. That table is part of the package, so nothing is requested. With `ip_check_url` empty nothing is looked up at all and the location stays blank.
 
 ### Blocked countries
 

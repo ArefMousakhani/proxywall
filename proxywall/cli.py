@@ -57,6 +57,11 @@ def cmd_status(client, args):
             print(f"Location     {place} ({'' if status.get('location_exact') else 'about '}{coordinates})")
         elif place:
             print(f"Location     {place}")
+        clock = geo.local_time(status.get("timezone"))
+        if clock:
+            when, offset = clock
+            about = "" if status.get("timezone_exact") else "about "
+            print(f"Local time   {about}{when:%H:%M} {status['timezone']} ({offset})")
         if status.get("latency_ms") is not None:
             print(f"Latency      {status['latency_ms']} ms to the server")
         if status.get("internet_ok") is not None:

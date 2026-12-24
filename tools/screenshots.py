@@ -58,17 +58,19 @@ BASE = {"version": gui.__version__, "enabled": True, "kill_switch": True, "allow
         "internet_ms": 182, "internet_ok": True, "test_host": "www.google.com",
         "public_ip": "203.0.113.42", "country": "DE", "country_name": "Germany", "city": "Frankfurt",
         "latitude": 50.1109, "longitude": 8.6821, "location_exact": True,
+        "timezone": "Europe/Berlin", "timezone_exact": True,
         "error": None, "stats": STATS, "excluded": 2, "blocked_countries": ["IR"],
         "servers": SERVERS, "active_server": "s1", "tests": TESTS, "connections": CONNECTIONS}
-IDLE = dict(public_ip=None, latency_ms=None, internet_ms=None, internet_ok=None, connections=[])
+IDLE = dict(public_ip=None, timezone=None, latency_ms=None, internet_ms=None, internet_ok=None, connections=[])
 SCENES = {
     "connected": dict(BASE, state="connected"),
     "connecting": dict(BASE, state="connecting", **IDLE),
     "unreachable": dict(BASE, state="unreachable", **IDLE,
                         error="no answer through the server (timed out)"),
     "blocked": dict(BASE, state="blocked", enabled=False, **IDLE),
-    "country-blocked": dict(BASE, state="country_blocked", **dict(IDLE, public_ip="198.51.100.24"), country="IR",
-                            country_name="Iran", city="Tehran", latitude=35.6944, longitude=51.4215,
+    "country-blocked": dict(BASE, state="country_blocked", country="IR", country_name="Iran", city="Tehran",
+                            latitude=35.6944, longitude=51.4215, timezone_exact=True,
+                            **dict(IDLE, public_ip="198.51.100.24", timezone="Asia/Tehran"),
                             error="The proxy comes out in Iran (198.51.100.24), a blocked country"),
     "off": dict(BASE, state="disconnected", enabled=False, kill_switch=False, firewall_active=False, **IDLE),
 }

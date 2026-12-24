@@ -1,0 +1,576 @@
+{
+ "commit": "f8b5c979cd6dcf9b587bfd86eb9c15deebb25ef2",
+ "run": "1",
+ "windows": "Windows-2025Server-10.0.26100-SP0",
+ "python": "3.12.10",
+ "results": [
+  {
+   "proof": "1",
+   "title": "TCP to an arbitrary address reaches the relay with its destination",
+   "status": "pass",
+   "seconds": 0.64,
+   "evidence": {
+    "test_net": {
+     "reached": true,
+     "sport": 50137,
+     "seconds": 0.0
+    },
+    "relay_saw": "203.0.113.7:4444 50137",
+    "public": {
+     "reached": true,
+     "sport": 50138,
+     "seconds": 0.02,
+     "data": "HTTP/1.1 301 Moved Permanently\r\nServer: "
+    },
+    "public_seen": [
+     {
+      "sport": 50138,
+      "destination": "1.1.1.1",
+      "port": 80,
+      "peer": [
+       "192.0.2.2",
+       20001
+      ]
+     }
+    ],
+    "status": {
+     "counters": {
+      "not-ipv4-or-fragment": 8,
+      "other-source": 0,
+      "other-protocol": 2,
+      "no-flow": 0,
+      "rejected-udp": 5,
+      "out": 8,
+      "back": 6,
+      "ports-exhausted": 0
+     },
+     "flows": 2,
+     "full_checksums": false,
+     "captured": 2,
+     "dial_errors": [],
+     "ok": true
+    },
+    "failed_checks": []
+   }
+  },
+  {
+   "proof": "2",
+   "title": "OS resolver and 8.8.8.8:53 are answered by our code",
+   "status": "fail",
+   "seconds": 1.36,
+   "evidence": "Traceback (most recent call last):\n  File \"D:\\a\\proxywall\\proxywall\\poc\\windows\\run.py\", line 854, in run_group\n    status, evidence = function(ctx)\n                       ^^^^^^^^^^^^^\n  File \"D:\\a\\proxywall\\proxywall\\poc\\windows\\run.py\", line 503, in proof2\n    evidence[\"resolver_seen\"] = ctx.call(\"queries\", name=first)[\"queries\"]\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Context.call() got multiple values for argument 'name'\n"
+  },
+  {
+   "proof": "3",
+   "title": "relay dial reaches the internet and does not loop",
+   "status": "pass",
+   "seconds": 1.03,
+   "evidence": {
+    "answer": {
+     "reached": true,
+     "sport": 50140,
+     "seconds": 0.03,
+     "data": "HTTP/1.1 301 Moved Permanently\r\nServer: "
+    },
+    "captured_delta": 5,
+    "status": {
+     "counters": {
+      "not-ipv4-or-fragment": 20,
+      "other-source": 0,
+      "other-protocol": 10,
+      "no-flow": 0,
+      "rejected-udp": 14,
+      "out": 45,
+      "back": 38,
+      "ports-exhausted": 0
+     },
+     "flows": 9,
+     "full_checksums": false,
+     "captured": 7,
+     "dial_errors": [],
+     "ok": true
+    },
+    "seen": [
+     {
+      "sport": 50140,
+      "destination": "1.1.1.1",
+      "port": 80,
+      "peer": [
+       "192.0.2.2",
+       20002
+      ]
+     }
+    ],
+    "failed_checks": []
+   }
+  },
+  {
+   "proof": "4",
+   "title": "only the service and its listed child get out",
+   "status": "pass",
+   "seconds": 1.16,
+   "evidence": {
+    "control": {
+     "ordinary": {
+      "reached": true,
+      "sport": 64245,
+      "seconds": 0.02,
+      "data": "HTTP/1.1 301 Moved Permanently\r\nServer: "
+     },
+     "service": {
+      "reached": true,
+      "data": "HTTP/1.1 301 Moved Permanently\r\nServer: ",
+      "seconds": 0.015999999999991132,
+      "ok": true
+     },
+     "listed_child": {
+      "code": 0,
+      "output": "",
+      "ok": true
+     },
+     "unlisted_child": {
+      "code": 0,
+      "output": "",
+      "ok": true
+     }
+    },
+    "filtered": {
+     "ordinary": {
+      "reached": false,
+      "error": "PermissionError(13, 'An attempt was made to access a socket in a way forbidden by its access permissions', None, 10013, None)",
+      "seconds": 0.0
+     },
+     "service": {
+      "reached": true,
+      "data": "HTTP/1.1 301 Moved Permanently\r\nServer: ",
+      "seconds": 0.015999999999991132,
+      "ok": true
+     },
+     "listed_child": {
+      "code": 0,
+      "output": "",
+      "ok": true
+     },
+     "unlisted_child": {
+      "code": 7,
+      "output": "curl: (7) Failed to connect to 1.1.1.1:80 after 0 ms: Could not connect to server\r\n",
+      "ok": true
+     },
+     "ordinary_unbound_captured": {
+      "reached": true,
+      "sport": 64253,
+      "seconds": 0.0,
+      "data": "HTTP/1.1 301 Moved Permanently\r\nServer: "
+     }
+    },
+    "failed_checks": []
+   }
+  },
+  {
+   "proof": "5",
+   "title": "no DNS leak to the physical interface's own server with Allow LAN",
+   "status": "pass",
+   "seconds": 4.64,
+   "evidence": {
+    "server": "168.63.129.16",
+    "control": {
+     "reached": true,
+     "seconds": 0.0,
+     "answers": 2,
+     "address": "104.20.23.154"
+    },
+    "blocked": {
+     "reached": false,
+     "error": "TimeoutError('timed out')",
+     "seconds": 4.01
+    },
+    "lan_permit_port_80": {
+     "reached": true,
+     "sport": 51273,
+     "seconds": 0.0,
+     "data": "HTTP/1.1 400 Bad Request\r\nContent-Length"
+    },
+    "failed_checks": []
+   }
+  },
+  {
+   "proof": "6",
+   "title": "service killed: blocked, filters survive, a second process restores",
+   "status": "pass",
+   "seconds": 3.02,
+   "evidence": {
+    "control": {
+     "reached": true,
+     "sport": 64795,
+     "seconds": 1.01,
+     "data": "HTTP/1.1 301 Moved Permanently\r\nServer: "
+    },
+    "control_bound": {
+     "reached": true,
+     "sport": 64798,
+     "seconds": 0.03,
+     "data": "HTTP/1.1 301 Moved Permanently\r\nServer: "
+    },
+    "dead": {
+     "reached": false,
+     "error": "PermissionError(13, 'An attempt was made to access a socket in a way forbidden by its access permissions', None, 10013, None)",
+     "seconds": 0.0
+    },
+    "dead_bound": {
+     "reached": false,
+     "error": "PermissionError(13, 'An attempt was made to access a socket in a way forbidden by its access permissions', None, 10013, None)",
+     "seconds": 0.0
+    },
+    "filters_left": 31,
+    "all_persistent": true,
+    "second_process": {
+     "code": 0,
+     "output": "11:12:08 cleanup: remove our filters: 31\n11:12:08 cleanup: 0 filters left"
+    },
+    "restored": {
+     "reached": true,
+     "sport": 64802,
+     "seconds": 0.02,
+     "data": "HTTP/1.1 301 Moved Permanently\r\nServer: "
+    },
+    "failed_checks": []
+   }
+  },
+  {
+   "proof": "7",
+   "title": "adapter recreated under old filters: captured or blocked",
+   "status": "pass",
+   "seconds": 6.45,
+   "evidence": {
+    "control": {
+     "reached": true,
+     "sport": 65108,
+     "seconds": 0.03,
+     "data": "HTTP/1.1 301 Moved Permanently\r\nServer: "
+    },
+    "old_luid": 14918723521478656,
+    "new_luid": 14918723521478656,
+    "old_filters": 31,
+    "outcomes": [
+     {
+      "to": "1.1.1.1:80",
+      "outcome": "captured",
+      "result": {
+       "reached": true,
+       "sport": 65416,
+       "seconds": 0.02
+      }
+     },
+     {
+      "to": "8.8.8.8:443",
+      "outcome": "captured",
+      "result": {
+       "reached": true,
+       "sport": 65422,
+       "seconds": 0.01
+      }
+     },
+     {
+      "to": "9.9.9.9:443",
+      "outcome": "captured",
+      "result": {
+       "reached": true,
+       "sport": 65424,
+       "seconds": 0.02
+      }
+     }
+    ],
+    "bound": {
+     "reached": false,
+     "error": "PermissionError(13, 'An attempt was made to access a socket in a way forbidden by its access permissions', None, 10013, None)",
+     "seconds": 0.0
+    },
+    "failed_checks": []
+   }
+  },
+  {
+   "proof": "8",
+   "title": "a connection opened before the filters is cut",
+   "status": "pass",
+   "seconds": 1.08,
+   "evidence": {
+    "connect": {
+     "reached": true,
+     "sport": 51382,
+     "seconds": 0.02
+    },
+    "after_filters_error": "ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)",
+    "failed_checks": []
+   }
+  },
+  {
+   "proof": "9",
+   "title": "blocked traffic fails in under 3.5 s",
+   "status": "fail",
+   "seconds": 13.28,
+   "evidence": {
+    "control_tcp": {
+     "reached": true,
+     "sport": 64367,
+     "seconds": 0.02,
+     "data": "HTTP/1.1 301 Moved Permanently\r\nServer: "
+    },
+    "control_udp443": {
+     "reached": true,
+     "seconds": 0.0
+    },
+    "stalled_service_exited": true,
+    "cases": {
+     "udp443_service_alive": {
+      "reached": false,
+      "error": "TimeoutError('timed out')",
+      "seconds": 4.0
+     },
+     "tcp_started_while_stalled": {
+      "reached": false,
+      "error": "ConnectionAbortedError(10053, 'An established connection was aborted by the software in your host machine', None, 10053, None)",
+      "seconds": 1.92
+     },
+     "tcp_after_stall_exit": {
+      "reached": false,
+      "error": "PermissionError(13, 'An attempt was made to access a socket in a way forbidden by its access permissions', None, 10013, None)",
+      "seconds": 0.0
+     },
+     "tcp_service_dead": {
+      "reached": false,
+      "error": "PermissionError(13, 'An attempt was made to access a socket in a way forbidden by its access permissions', None, 10013, None)",
+      "seconds": 0.0
+     },
+     "udp443_service_dead": {
+      "reached": false,
+      "error": "TimeoutError('timed out')",
+      "seconds": 4.0
+     },
+     "tcp_bound_service_dead": {
+      "reached": false,
+      "error": "PermissionError(13, 'An attempt was made to access a socket in a way forbidden by its access permissions', None, 10013, None)",
+      "seconds": 0.0
+     }
+    },
+    "failed_checks": [
+     "udp443_service_alive fails fast",
+     "udp443_service_dead fails fast"
+    ]
+   }
+  },
+  {
+   "proof": "10",
+   "title": "loopback guard on the helper port",
+   "status": "pass",
+   "seconds": 0.99,
+   "evidence": {
+    "control": {
+     "reached": true,
+     "sport": 64255,
+     "seconds": 0.0,
+     "data": "helper"
+    },
+    "ordinary": {
+     "reached": false,
+     "error": "PermissionError(13, 'An attempt was made to access a socket in a way forbidden by its access permissions', None, 10013, None)",
+     "seconds": 0.0
+    },
+    "ordinary_relay_port": {
+     "reached": false,
+     "error": "PermissionError(13, 'An attempt was made to access a socket in a way forbidden by its access permissions', None, 10013, None)",
+     "seconds": 0.0
+    },
+    "service": {
+     "reached": true,
+     "data": "helper\n",
+     "seconds": 0.0,
+     "ok": true
+    },
+    "other_port": {
+     "reached": true,
+     "sport": 64260,
+     "seconds": 0.0
+    },
+    "failed_checks": []
+   }
+  },
+  {
+   "proof": "11",
+   "title": "one Proactor loop: accept, UDP, subprocess and named pipe together",
+   "status": "pass",
+   "seconds": 0.45,
+   "evidence": {
+    "loop": "ProactorEventLoop",
+    "accept": {
+     "reached": true,
+     "sport": 51158,
+     "seconds": 0.01
+    },
+    "udp": {
+     "reached": true,
+     "seconds": 0.0,
+     "answers": 1,
+     "address": "203.0.113.53"
+    },
+    "subprocess": {
+     "code": 0,
+     "output": "hello\r\n",
+     "ok": true
+    },
+    "pipe": {
+     "counters": {
+      "not-ipv4-or-fragment": 24,
+      "other-source": 0,
+      "other-protocol": 11,
+      "no-flow": 0,
+      "rejected-udp": 18,
+      "out": 5936,
+      "back": 4921,
+      "ports-exhausted": 0
+     },
+     "flows": 1014,
+     "full_checksums": false,
+     "captured": 1011,
+     "dial_errors": [],
+     "ok": true
+    },
+    "failed_checks": []
+   }
+  },
+  {
+   "proof": "12",
+   "title": "1,000 connections at once, each with its destination",
+   "status": "pass",
+   "seconds": 6.36,
+   "evidence": {
+    "open_at_once": 1000,
+    "right_destination": 1000,
+    "sharing_a_source_port": 2,
+    "errors": [],
+    "status": {
+     "counters": {
+      "not-ipv4-or-fragment": 24,
+      "other-source": 0,
+      "other-protocol": 11,
+      "no-flow": 0,
+      "rejected-udp": 18,
+      "out": 3108,
+      "back": 2094,
+      "ports-exhausted": 0
+     },
+     "flows": 1012,
+     "full_checksums": false,
+     "captured": 1010,
+     "dial_errors": [],
+     "ok": true
+    },
+    "failed_checks": []
+   }
+  },
+  {
+   "proof": "13",
+   "title": "throughput",
+   "status": "pass",
+   "seconds": 21.52,
+   "evidence": {
+    "direct": {
+     "bytes": 25000172,
+     "seconds": 0.06,
+     "mbit_per_s": 3225.8,
+     "status": "HTTP/1.1 200 OK"
+    },
+    "mtu_1500": {
+     "relay": {
+      "bytes": 25000179,
+      "seconds": 0.72,
+      "mbit_per_s": 278.2,
+      "status": "HTTP/1.1 200 OK"
+     },
+     "local": {
+      "bytes": 200000000,
+      "seconds": 5.42,
+      "mbit_per_s": 295.1
+     },
+     "full_checksums": false
+    },
+    "mtu_9000": {
+     "relay": {
+      "bytes": 25000177,
+      "seconds": 0.58,
+      "mbit_per_s": 346.0,
+      "status": "HTTP/1.1 200 OK"
+     },
+     "local": {
+      "bytes": 200000000,
+      "seconds": 4.42,
+      "mbit_per_s": 361.8
+     },
+     "full_checksums": false
+    },
+    "mtu_65535": {
+     "relay": {
+      "bytes": 25000177,
+      "seconds": 0.59,
+      "mbit_per_s": 336.7,
+      "status": "HTTP/1.1 200 OK"
+     },
+     "local": {
+      "bytes": 200000000,
+      "seconds": 4.22,
+      "mbit_per_s": 379.2
+     },
+     "full_checksums": false
+    },
+    "failed_checks": []
+   }
+  },
+  {
+   "proof": "14",
+   "title": "no IPv6 leak",
+   "status": "unproven",
+   "seconds": 0.31,
+   "evidence": "the runner has no IPv6: {'reached': False, 'error': \"OSError(10051, 'A socket operation was attempted to an unreachable network', None, 10051, None)\", 'seconds': 0.0}"
+  },
+  {
+   "proof": "15",
+   "title": "forwarded (container) traffic is blocked",
+   "status": "pass",
+   "seconds": 7.03,
+   "evidence": {
+    "control": {
+     "code": 0,
+     "output": ""
+    },
+    "filtered": {
+     "code": 7,
+     "output": "curl: (7) Failed to connect to 1.1.1.1:80 after 1 ms: Could not connect to server"
+    },
+    "status": {
+     "counters": {
+      "not-ipv4-or-fragment": 59,
+      "other-source": 0,
+      "other-protocol": 18,
+      "no-flow": 0,
+      "rejected-udp": 56,
+      "out": 14,
+      "back": 12,
+      "ports-exhausted": 0
+     },
+     "flows": 6,
+     "full_checksums": false,
+     "captured": 2,
+     "dial_errors": [],
+     "ok": true
+    },
+    "failed_checks": []
+   }
+  },
+  {
+   "proof": "16",
+   "title": "no port 53 on the physical interface during 2 and 5",
+   "status": "unproven",
+   "seconds": 3.75,
+   "evidence": "the capture does not see a query even without the filters: {'protected_port53': [], 'protected_lines': 2373, 'control_query': {'reached': True, 'seconds': 0.02, 'answers': 2, 'address': '104.20.23.154'}, 'control_port53': [], 'control_lines': 741}"
+  }
+ ]
+}

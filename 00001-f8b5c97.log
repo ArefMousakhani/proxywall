@@ -1,0 +1,1143 @@
+
+===== driver.log =====
+11:11:16 physical interface {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}
+11:11:16 === group capture on Windows-2025Server-10.0.26100-SP0, python 3.12.10
+11:11:16 cleanup: remove our filters: 0
+11:11:16 cleanup: service: no service
+11:11:17 $ netsh advfirewall firewall delete rule name=ProxyWallPoC -> 1 No rules match the specified criteria.
+11:11:17 cleanup: firewall rule: 1
+11:11:17 cleanup: remove filters again: 0
+11:11:17 cleanup: 0 filters left
+11:11:17 watchdog cannot break away from the job: PermissionError(13, 'Access is denied', None, 5, None)
+11:11:18 watchdog 6488 started, generation 2824-1798110677
+11:11:18 $ netsh advfirewall firewall add rule name=ProxyWallPoC dir=in action=allow program=C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe enable=yes profile=any -> 0 Ok.
+11:11:20 service up: {'luid': 14918723521478656, 'index': 19, 'physical': {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}, 'loop': 'ProactorEventLoop', 'pid': 4468, 'ok': True}
+11:11:20 --- proof 1: TCP to an arbitrary address reaches the relay with its destination
+11:11:21 proof 1: PASS {"test_net": {"reached": true, "sport": 50137, "seconds": 0.0}, "relay_saw": "203.0.113.7:4444 50137", "public": {"reached": true, "sport": 50138, "seconds": 0.02, "data": "HTTP/1.1 301 Moved Permanently\r\nServer: "}, "public_seen": [{"sport": 50138, "destination": "1.1.1.1", "port": 80, "peer": ["192.0.2.2", 20001]}], "status": {"counters": {"not-ipv4-or-fragment": 8, "other-source": 0, "other-protocol": 2, "no-flow": 0, "rejected-udp": 5, "out": 8, "back": 6, "ports-exhausted": 0}, "flows": 2, "full_checksums": false, "captured": 2, "dial_errors": [], "ok": true}, "failed_checks": []}
+11:11:21 --- proof 3: relay dial reaches the internet and does not loop
+11:11:22 proof 3: PASS {"answer": {"reached": true, "sport": 50140, "seconds": 0.03, "data": "HTTP/1.1 301 Moved Permanently\r\nServer: "}, "captured_delta": 5, "status": {"counters": {"not-ipv4-or-fragment": 20, "other-source": 0, "other-protocol": 10, "no-flow": 0, "rejected-udp": 14, "out": 45, "back": 38, "ports-exhausted": 0}, "flows": 9, "full_checksums": false, "captured": 7, "dial_errors": [], "ok": true}, "seen": [{"sport": 50140, "destination": "1.1.1.1", "port": 80, "peer": ["192.0.2.2", 20002]}], "failed_checks": []}
+11:11:22 --- proof 12: 1,000 connections at once, each with its destination
+11:11:28 proof 12: PASS {"open_at_once": 1000, "right_destination": 1000, "sharing_a_source_port": 2, "errors": [], "status": {"counters": {"not-ipv4-or-fragment": 24, "other-source": 0, "other-protocol": 11, "no-flow": 0, "rejected-udp": 18, "out": 3108, "back": 2094, "ports-exhausted": 0}, "flows": 1012, "full_checksums": false, "captured": 1010, "dial_errors": [], "ok": true}, "failed_checks": []}
+11:11:28 --- proof 11: one Proactor loop: accept, UDP, subprocess and named pipe together
+11:11:29 proof 11: PASS {"loop": "ProactorEventLoop", "accept": {"reached": true, "sport": 51158, "seconds": 0.01}, "udp": {"reached": true, "seconds": 0.0, "answers": 1, "address": "203.0.113.53"}, "subprocess": {"code": 0, "output": "hello\r\n", "ok": true}, "pipe": {"counters": {"not-ipv4-or-fragment": 24, "other-source": 0, "other-protocol": 11, "no-flow": 0, "rejected-udp": 18, "out": 5936, "back": 4921, "ports-exhausted": 0}, "flows": 1014, "full_checksums": false, "captured": 1011, "dial_errors": [], "ok": true}, "failed_checks": []}
+11:11:29 cleanup: remove our filters: 31
+11:11:29 cleanup: service: stopped and deleted
+11:11:29 $ netsh advfirewall firewall delete rule name=ProxyWallPoC -> 0 Deleted 1 rule(s).
+Ok.
+11:11:29 cleanup: firewall rule: 0
+11:11:29 cleanup: remove filters again: 0
+11:11:29 cleanup: 0 filters left
+11:11:30 physical interface {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}
+11:11:30 === group dns on Windows-2025Server-10.0.26100-SP0, python 3.12.10
+11:11:30 cleanup: remove our filters: 0
+11:11:30 cleanup: service: no service
+11:11:30 $ netsh advfirewall firewall delete rule name=ProxyWallPoC -> 1 No rules match the specified criteria.
+11:11:30 cleanup: firewall rule: 1
+11:11:30 cleanup: remove filters again: 0
+11:11:30 cleanup: 0 filters left
+11:11:30 watchdog cannot break away from the job: PermissionError(13, 'Access is denied', None, 5, None)
+11:11:31 watchdog 6952 started, generation 6684-1798110690
+11:11:31 $ netsh advfirewall firewall add rule name=ProxyWallPoC dir=in action=allow program=C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe enable=yes profile=any -> 0 Ok.
+11:11:32 service up: {'luid': 14918723521478656, 'index': 19, 'physical': {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}, 'loop': 'ProactorEventLoop', 'pid': 7008, 'ok': True}
+11:11:32 --- proof 2: OS resolver and 8.8.8.8:53 are answered by our code
+11:11:32 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:33 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:33 $ pktmon stop -> 0 Packet Monitor is not running.
+11:11:33 $ pktmon filter remove -> 0 Removed all filters.
+11:11:33 $ pktmon filter add dns -p 53 -> 0 Filter added.
+11:11:33 $ pktmon start --capture --comp nics --pkt-size 128 --file-name C:\Users\RUNNER~1\AppData\Local\Temp\proxywall-protected.etl -> 0 Logger Parameters:
+    Logger name:        PktMon
+    Logging mode:       Circular
+    Log file:           C:\Users\RUNNER~1\AppData\Local\Temp\proxywall-protected.etl
+    Max file size:      512 MB
+    Memory used:        128 MB
+
+Collected Data:
+    Packet counters, packet capture
+
+Capture Type:
+    All packets
+
+Monitored Components:
+    Network adapters
+
+Packet Filters:
+     # Name Port 
+     - ---- ---- 
+     1 dns    53
+11:11:33 proof 2: FAIL "Traceback (most recent call last):\n  File \"D:\\a\\proxywall\\proxywall\\poc\\windows\\run.py\", line 854, in run_group\n    status, evidence = function(ctx)\n                       ^^^^^^^^^^^^^\n  File \"D:\\a\\proxywall\\proxywall\\poc\\windows\\run.py\", line 503, in proof2\n    evidence[\"resolver_seen\"] = ctx.call(\"queries\", name=first)[\"queries\"]\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Context.call() got multiple values for argument 'name'\n"
+11:11:33 --- proof 5: no DNS leak to the physical interface's own server with Allow LAN
+11:11:38 proof 5: PASS {"server": "168.63.129.16", "control": {"reached": true, "seconds": 0.0, "answers": 2, "address": "104.20.23.154"}, "blocked": {"reached": false, "error": "TimeoutError('timed out')", "seconds": 4.01}, "lan_permit_port_80": {"reached": true, "sport": 51273, "seconds": 0.0, "data": "HTTP/1.1 400 Bad Request\r\nContent-Length"}, "failed_checks": []}
+11:11:38 --- proof 16: no port 53 on the physical interface during 2 and 5
+11:11:39 $ pktmon stop -> 0 Flushing logs...
+Merging metadata...
+Log file: C:\Users\RUNNER~1\AppData\Local\Temp\proxywall-protected.etl (No events lost)
+11:11:39 $ pktmon etl2txt C:\Users\RUNNER~1\AppData\Local\Temp\proxywall-protected.etl --out C:\Users\RUNNER~1\AppData\Local\Temp\proxywall-protected.etl.txt -> 0 Processing...
+
+Events formatted:    767
+Formatted file:      C:\Users\RUNNER~1\AppData\Local\Temp\proxywall-protected.etl.txt
+11:11:39 pktmon: 2373 lines, 0 port 53 outside the adapter; sample ['��[\x000\x000\x00]\x001\x00E\x00E\x008\x00.\x002\x001\x000\x00C\x00:\x00:\x002\x000\x002\x006\x00-\x001\x002\x00-\x002\x004\x00 \x001\x001\x00:\x001\x001\x00:\x003\x003\x00.\x007\x003\x007\x004\x008\x005\x003\x000\x000\x00 \x00[\x00M\x00S\x00N\x00T\x00_\x00S\x00y\x00s\x00t\x00e\x00m\x00T\x00r\x00a\x00c\x00e\x00]\x00 \x00E\x00v\x00e\x00n\x00t\x00:\x00 \x00H\x00e\x00a\x00d\x00e\x00r\x00,\x00 \x00B\x00u\x00f\x00f\x00e\x00r\x00S\x00i\x00z\x00e\x00:\x00 \x001\x006\x007\x007\x007\x002\x001\x006\x00,\x00 \x00V\x00e\x00r\x00s\x00i\x00o\x00n\x00:\x00 \x001\x003\x001\x000\x008\x002\x00,\x00 \x00P\x00r\x00o\x00v\x00i\x00d\x00e\x00r\x00V\x00e\x00r\x00s\x00i\x00o\x00n\x00:\x00 \x002\x006\x001\x000\x000\x00,\x00 \x00N\x00u\x00m\x00b\x00e\x00r\x00O\x00f\x00P\x00r\x00o\x00c\x00e\x00s\x00s\x00o\x00r\x00s\x00:\x00 \x004\x00,\x00 \x00E\x00n\x00d\x00T\x00i\x00m\x00e\x00:\x00 \x001\x003\x004\x004\x002\x005\x008\x004\x002\x009\x008\x008\x008\x001\x009\x006\x005\x009\x00,\x00 \x00T\x00i\x00m\x00e\x00r\x00R\x00e\x00s\x00o\x00l\x00u\x00t\x00i\x00o\x00n\x00:\x00 \x001\x005\x006\x002\x005\x000\x00,\x00 \x00M\x00a\x00x\x00F\x00i\x00l\x00e\x00S\x00i\x00z\x00e\x00:\x00 \x005\x001\x002\x00,\x00 \x00L\x00o\x00g\x00F\x00i\x00l\x00e\x00M\x00o\x00d\x00e\x00:\x00 \x000\x00x\x004\x000\x001\x000\x000\x000\x001\x00,\x00 \x00B\x00u\x00f\x00f\x00e\x00r\x00s\x00W\x00r\x00i\x00t\x00t\x00e\x00n\x00:\x00 \x005\x00,\x00 \x00S\x00t\x00a\x00r\x00t\x00B\x00u\x00f\x00f\x00e\x00r\x00s\x00:\x00 \x001\x00,\x00 \x00P\x00o\x00i\x00n\x00t\x00e\x00r\x00S\x00i\x00z\x00e\x00:\x00 \x008\x00,\x00 \x00E\x00v\x00e\x00n\x00t\x00s\x00L\x00o\x00s\x00t\x00:\x00 \x000\x00,\x00 \x00C\x00P\x00U\x00S\x00p\x00e\x00e\x00d\x00:\x00 \x002\x004\x004\x005\x00,\x00 \x00L\x00o\x00g\x00g\x00e\x00r\x00N\x00a\x00m\x00e\x00:\x00 \x000\x00x\x000\x00,\x00 \x00L\x00o\x00g\x00F\x00i\x00l\x00e\x00N\x00a\x00m\x00e\x00:\x00 \x000\x00x\x000\x00,\x00 \x00T\x00i\x00m\x00e\x00Z\x00o\x00n\x00e\x00I\x00n\x00f\x00o\x00r\x00m\x00a\x00t\x00i\x00o\x00n\x00:\x00 \x000\x00,\x00 \x00B\x00o\x00o\x00t\x00T\x00i\x00m\x00e\x00:\x00 \x001\x003\x004\x004\x002\x005\x008\x004\x001\x002\x007\x005\x000\x000\x000\x000\x000\x000\x00,\x00 \x00P\x00e\x00r\x00f\x00F\x00r\x00e\x00q\x00:\x00 \x001\x000\x000\x000\x000\x000\x000\x000\x00,\x00 \x00S\x00t\x00a\x00r\x00t\x00T\x00i\x00m\x00e\x00:\x00 \x001\x003\x004\x004\x002\x005\x008\x004\x002\x009\x003\x007\x003\x007\x004\x008\x005\x003\x00,\x00 \x00R\x00e\x00s\x00e\x00r\x00v\x00e\x00d\x00F\x00l\x00a\x00g\x00s\x00:\x00 \x000\x00x\x001\x00,\x00 \x00B\x00u\x00f\x00f\x00e\x00r\x00s\x00L\x00o\x00s\x00t\x00:\x00 \x000\x00,\x00 \x00S\x00e\x00s\x00s\x00i\x00o\x00n\x00N\x00a\x00m\x00e\x00S\x00t\x00r\x00i\x00n\x00g\x00:\x00 \x00R\x00e\x00l\x00o\x00g\x00g\x00e\x00r\x00,\x00 \x00L\x00o\x00g\x00F\x00i\x00l\x00e\x00N\x00a\x00m\x00e\x00S\x00t\x00r\x00i\x00n\x00g\x00:\x00 \x00C\x00:\x00\\\x00U\x00s\x00e\x00r\x00s\x00\\\x00R\x00U\x00N\x00N\x00E\x00R\x00~\x001\x00\\\x00A\x00p\x00p\x00D\x00a\x00t\x00a\x00\\\x00L\x00o\x00c\x00a\x00l\x00\\\x00T\x00e\x00m\x00p\x00\\\x00p\x00r\x00o\x00x\x00y\x00w\x00a\x00l\x00l\x00-\x00p\x00r\x00o\x00t\x00e\x00c\x00t\x00e\x00d\x00.\x00e\x00t\x00l\x00', '\x00', '\x00[\x000\x000\x00]\x001\x00E\x00E\x008\x00.\x002\x001\x000\x00C\x00:\x00:\x002\x000\x002\x006\x00-\x001\x002\x00-\x002\x004\x00 \x001\x001\x00:\x001\x001\x00:\x003\x003\x00.\x007\x003\x007\x004\x008\x005\x003\x000\x000\x00 \x00[\x00M\x00S\x00N\x00T\x00_\x00S\x00y\x00s\x00t\x00e\x00m\x00T\x00r\x00a\x00c\x00e\x00]\x00 \x00E\x00v\x00e\x00n\x00t\x00:\x00 \x00P\x00a\x00r\x00t\x00i\x00t\x00i\x00o\x00n\x00I\x00n\x00f\x00o\x00E\x00x\x00t\x00e\x00n\x00s\x00i\x00o\x00n\x00V\x002\x00,\x00 \x00E\x00v\x00e\x00n\x00t\x00V\x00e\x00r\x00s\x00i\x00o\x00n\x00:\x00 \x000\x00,\x00 \x00R\x00e\x00s\x00e\x00r\x00v\x00e\x00d\x00:\x00 \x000\x00,\x00 \x00P\x00a\x00r\x00t\x00i\x00t\x00i\x00o\x00n\x00T\x00y\x00p\x00e\x00:\x00 \x000\x00,\x00 \x00Q\x00p\x00c\x00O\x00f\x00f\x00s\x00e\x00t\x00F\x00r\x00o\x00m\x00R\x00o\x00o\x00t\x00:\x00 \x000\x00,\x00 \x00P\x00a\x00r\x00t\x00i\x00t\x00i\x00o\x00n\x00I\x00d\x00:\x00 \x00,\x00 \x00P\x00a\x00r\x00e\x00n\x00t\x00I\x00d\x00:\x00 \x00', '\x00', '\x00[\x000\x000\x00]\x001\x00E\x00E\x008\x00.\x002\x001\x000\x00C\x00:\x00:\x002\x000\x002\x006\x00-\x001\x002\x00-\x002\x004\x00 \x001\x001\x00:\x001\x001\x00:\x003\x003\x00.\x007\x003\x007\x004\x008\x005\x003\x000\x000\x00 \x00[\x00M\x00S\x00N\x00T\x00_\x00S\x00y\x00s\x00t\x00e\x00m\x00T\x00r\x00a\x00c\x00e\x00]\x00 \x00E\x00v\x00e\x00n\x00t\x00:\x00 \x00P\x00a\x00r\x00t\x00i\x00t\x00i\x00o\x00n\x00I\x00n\x00f\x00o\x00E\x00x\x00t\x00e\x00n\x00s\x00i\x00o\x00n\x00V\x002\x00,\x00 \x00E\x00v\x00e\x00n\x00t\x00V\x00e\x00r\x00s\x00i\x00o\x00n\x00:\x00 \x000\x00,\x00 \x00R\x00e\x00s\x00e\x00r\x00v\x00e\x00d\x00:\x00 \x000\x00,\x00 \x00P\x00a\x00r\x00t\x00i\x00t\x00i\x00o\x00n\x00T\x00y\x00p\x00e\x00:\x00 \x000\x00,\x00 \x00Q\x00p\x00c\x00O\x00f\x00f\x00s\x00e\x00t\x00F\x00r\x00o\x00m\x00R\x00o\x00o\x00t\x00:\x00 \x000\x00,\x00 \x00P\x00a\x00r\x00t\x00i\x00t\x00i\x00o\x00n\x00I\x00d\x00:\x00 \x00,\x00 \x00P\x00a\x00r\x00e\x00n\x00t\x00I\x00d\x00:\x00 \x00', '\x00', '\x00[\x000\x001\x00]\x000\x006\x001\x000\x00.\x001\x006\x005\x004\x00:\x00:\x002\x000\x002\x006\x00-\x001\x002\x00-\x002\x004\x00 \x001\x001\x00:\x001\x001\x00:\x003\x003\x00.\x007\x008\x009\x006\x007\x006\x002\x000\x000\x00 \x00[\x00M\x00i\x00c\x00r\x00o\x00s\x00o\x00f\x00t\x00-\x00W\x00i\x00n\x00d\x00o\x00w\x00s\x00-\x00P\x00k\x00t\x00M\x00o\x00n\x00]\x00 \x00P\x00k\x00t\x00G\x00r\x00o\x00u\x00p\x00I\x00d\x00 \x002\x008\x001\x004\x007\x004\x009\x007\x006\x007\x001\x000\x006\x005\x007\x00,\x00 \x00P\x00k\x00t\x00N\x00u\x00m\x00b\x00e\x00r\x00 \x001\x00,\x00 \x00A\x00p\x00p\x00e\x00a\x00r\x00a\x00n\x00c\x00e\x00 \x000\x00,\x00 \x00D\x00i\x00r\x00e\x00c\x00t\x00i\x00o\x00n\x00 \x00T\x00x\x00 \x00,\x00 \x00T\x00y\x00p\x00e\x00 \x00I\x00P\x00 \x00,\x00 \x00C\x00o\x00m\x00p\x00o\x00n\x00e\x00n\x00t\x00 \x001\x00,\x00 \x00E\x00d\x00g\x00e\x00 \x001\x00,\x00 \x00F\x00i\x00l\x00t\x00e\x00r\x00 \x001\x00,\x00 \x00O\x00r\x00i\x00g\x00i\x00n\x00a\x00l\x00S\x00i\x00z\x00e\x00 \x007\x002\x00,\x00 \x00L\x00o\x00g\x00g\x00e\x00d\x00S\x00i\x00z\x00e\x00 \x007\x002\x00 \x00', '\x00']
+11:11:40 $ pktmon stop -> 0 Packet Monitor is not running.
+11:11:40 $ pktmon filter remove -> 0 Removed all filters.
+11:11:40 $ pktmon filter add dns -p 53 -> 0 Filter added.
+11:11:40 $ pktmon start --capture --comp nics --pkt-size 128 --file-name C:\Users\RUNNER~1\AppData\Local\Temp\proxywall-control.etl -> 0 Logger Parameters:
+    Logger name:        PktMon
+    Logging mode:       Circular
+    Log file:           C:\Users\RUNNER~1\AppData\Local\Temp\proxywall-control.etl
+    Max file size:      512 MB
+    Memory used:        128 MB
+
+Collected Data:
+    Packet counters, packet capture
+
+Capture Type:
+    All packets
+
+Monitored Components:
+    Network adapters
+
+Packet Filters:
+     # Name Port 
+     - ---- ---- 
+     1 dns    53
+11:11:42 $ pktmon stop -> 0 Flushing logs...
+Merging metadata...
+Log file: C:\Users\RUNNER~1\AppData\Local\Temp\proxywall-control.etl (No events lost)
+11:11:42 $ pktmon etl2txt C:\Users\RUNNER~1\AppData\Local\Temp\proxywall-control.etl --out C:\Users\RUNNER~1\AppData\Local\Temp\proxywall-control.etl.txt -> 0 Processing...
+
+Events formatted:    359
+Formatted file:      C:\Users\RUNNER~1\AppData\Local\Temp\proxywall-control.etl.txt
+11:11:42 pktmon: 741 lines, 0 port 53 outside the adapter; sample ['��[\x000\x000\x00]\x001\x008\x007\x00C\x00.\x000\x00C\x005\x008\x00:\x00:\x002\x000\x002\x006\x00-\x001\x002\x00-\x002\x004\x00 \x001\x001\x00:\x001\x001\x00:\x004\x000\x00.\x003\x003\x002\x002\x001\x003\x006\x000\x000\x00 \x00[\x00M\x00S\x00N\x00T\x00_\x00S\x00y\x00s\x00t\x00e\x00m\x00T\x00r\x00a\x00c\x00e\x00]\x00 \x00E\x00v\x00e\x00n\x00t\x00:\x00 \x00H\x00e\x00a\x00d\x00e\x00r\x00,\x00 \x00B\x00u\x00f\x00f\x00e\x00r\x00S\x00i\x00z\x00e\x00:\x00 \x001\x006\x007\x007\x007\x002\x001\x006\x00,\x00 \x00V\x00e\x00r\x00s\x00i\x00o\x00n\x00:\x00 \x001\x003\x001\x000\x008\x002\x00,\x00 \x00P\x00r\x00o\x00v\x00i\x00d\x00e\x00r\x00V\x00e\x00r\x00s\x00i\x00o\x00n\x00:\x00 \x002\x006\x001\x000\x000\x00,\x00 \x00N\x00u\x00m\x00b\x00e\x00r\x00O\x00f\x00P\x00r\x00o\x00c\x00e\x00s\x00s\x00o\x00r\x00s\x00:\x00 \x004\x00,\x00 \x00E\x00n\x00d\x00T\x00i\x00m\x00e\x00:\x00 \x001\x003\x004\x004\x002\x005\x008\x004\x003\x000\x001\x006\x001\x008\x006\x005\x007\x002\x00,\x00 \x00T\x00i\x00m\x00e\x00r\x00R\x00e\x00s\x00o\x00l\x00u\x00t\x00i\x00o\x00n\x00:\x00 \x001\x005\x006\x002\x005\x000\x00,\x00 \x00M\x00a\x00x\x00F\x00i\x00l\x00e\x00S\x00i\x00z\x00e\x00:\x00 \x005\x001\x002\x00,\x00 \x00L\x00o\x00g\x00F\x00i\x00l\x00e\x00M\x00o\x00d\x00e\x00:\x00 \x000\x00x\x004\x000\x001\x000\x000\x000\x001\x00,\x00 \x00B\x00u\x00f\x00f\x00e\x00r\x00s\x00W\x00r\x00i\x00t\x00t\x00e\x00n\x00:\x00 \x004\x00,\x00 \x00S\x00t\x00a\x00r\x00t\x00B\x00u\x00f\x00f\x00e\x00r\x00s\x00:\x00 \x001\x00,\x00 \x00P\x00o\x00i\x00n\x00t\x00e\x00r\x00S\x00i\x00z\x00e\x00:\x00 \x008\x00,\x00 \x00E\x00v\x00e\x00n\x00t\x00s\x00L\x00o\x00s\x00t\x00:\x00 \x000\x00,\x00 \x00C\x00P\x00U\x00S\x00p\x00e\x00e\x00d\x00:\x00 \x002\x004\x004\x005\x00,\x00 \x00L\x00o\x00g\x00g\x00e\x00r\x00N\x00a\x00m\x00e\x00:\x00 \x000\x00x\x000\x00,\x00 \x00L\x00o\x00g\x00F\x00i\x00l\x00e\x00N\x00a\x00m\x00e\x00:\x00 \x000\x00x\x000\x00,\x00 \x00T\x00i\x00m\x00e\x00Z\x00o\x00n\x00e\x00I\x00n\x00f\x00o\x00r\x00m\x00a\x00t\x00i\x00o\x00n\x00:\x00 \x000\x00,\x00 \x00B\x00o\x00o\x00t\x00T\x00i\x00m\x00e\x00:\x00 \x001\x003\x004\x004\x002\x005\x008\x004\x001\x002\x007\x005\x000\x000\x000\x000\x000\x000\x00,\x00 \x00P\x00e\x00r\x00f\x00F\x00r\x00e\x00q\x00:\x00 \x001\x000\x000\x000\x000\x000\x000\x000\x00,\x00 \x00S\x00t\x00a\x00r\x00t\x00T\x00i\x00m\x00e\x00:\x00 \x001\x003\x004\x004\x002\x005\x008\x004\x003\x000\x000\x003\x003\x002\x002\x001\x003\x006\x00,\x00 \x00R\x00e\x00s\x00e\x00r\x00v\x00e\x00d\x00F\x00l\x00a\x00g\x00s\x00:\x00 \x000\x00x\x001\x00,\x00 \x00B\x00u\x00f\x00f\x00e\x00r\x00s\x00L\x00o\x00s\x00t\x00:\x00 \x000\x00,\x00 \x00S\x00e\x00s\x00s\x00i\x00o\x00n\x00N\x00a\x00m\x00e\x00S\x00t\x00r\x00i\x00n\x00g\x00:\x00 \x00R\x00e\x00l\x00o\x00g\x00g\x00e\x00r\x00,\x00 \x00L\x00o\x00g\x00F\x00i\x00l\x00e\x00N\x00a\x00m\x00e\x00S\x00t\x00r\x00i\x00n\x00g\x00:\x00 \x00C\x00:\x00\\\x00U\x00s\x00e\x00r\x00s\x00\\\x00R\x00U\x00N\x00N\x00E\x00R\x00~\x001\x00\\\x00A\x00p\x00p\x00D\x00a\x00t\x00a\x00\\\x00L\x00o\x00c\x00a\x00l\x00\\\x00T\x00e\x00m\x00p\x00\\\x00p\x00r\x00o\x00x\x00y\x00w\x00a\x00l\x00l\x00-\x00c\x00o\x00n\x00t\x00r\x00o\x00l\x00.\x00e\x00t\x00l\x00', '\x00', '\x00[\x000\x000\x00]\x001\x008\x007\x00C\x00.\x000\x00C\x005\x008\x00:\x00:\x002\x000\x002\x006\x00-\x001\x002\x00-\x002\x004\x00 \x001\x001\x00:\x001\x001\x00:\x004\x000\x00.\x003\x003\x002\x002\x001\x003\x006\x000\x000\x00 \x00[\x00M\x00S\x00N\x00T\x00_\x00S\x00y\x00s\x00t\x00e\x00m\x00T\x00r\x00a\x00c\x00e\x00]\x00 \x00E\x00v\x00e\x00n\x00t\x00:\x00 \x00P\x00a\x00r\x00t\x00i\x00t\x00i\x00o\x00n\x00I\x00n\x00f\x00o\x00E\x00x\x00t\x00e\x00n\x00s\x00i\x00o\x00n\x00V\x002\x00,\x00 \x00E\x00v\x00e\x00n\x00t\x00V\x00e\x00r\x00s\x00i\x00o\x00n\x00:\x00 \x000\x00,\x00 \x00R\x00e\x00s\x00e\x00r\x00v\x00e\x00d\x00:\x00 \x000\x00,\x00 \x00P\x00a\x00r\x00t\x00i\x00t\x00i\x00o\x00n\x00T\x00y\x00p\x00e\x00:\x00 \x000\x00,\x00 \x00Q\x00p\x00c\x00O\x00f\x00f\x00s\x00e\x00t\x00F\x00r\x00o\x00m\x00R\x00o\x00o\x00t\x00:\x00 \x000\x00,\x00 \x00P\x00a\x00r\x00t\x00i\x00t\x00i\x00o\x00n\x00I\x00d\x00:\x00 \x00,\x00 \x00P\x00a\x00r\x00e\x00n\x00t\x00I\x00d\x00:\x00 \x00', '\x00', '\x00[\x000\x000\x00]\x001\x008\x007\x00C\x00.\x000\x00C\x005\x008\x00:\x00:\x002\x000\x002\x006\x00-\x001\x002\x00-\x002\x004\x00 \x001\x001\x00:\x001\x001\x00:\x004\x000\x00.\x003\x003\x002\x002\x001\x003\x006\x000\x000\x00 \x00[\x00M\x00S\x00N\x00T\x00_\x00S\x00y\x00s\x00t\x00e\x00m\x00T\x00r\x00a\x00c\x00e\x00]\x00 \x00E\x00v\x00e\x00n\x00t\x00:\x00 \x00P\x00a\x00r\x00t\x00i\x00t\x00i\x00o\x00n\x00I\x00n\x00f\x00o\x00E\x00x\x00t\x00e\x00n\x00s\x00i\x00o\x00n\x00V\x002\x00,\x00 \x00E\x00v\x00e\x00n\x00t\x00V\x00e\x00r\x00s\x00i\x00o\x00n\x00:\x00 \x000\x00,\x00 \x00R\x00e\x00s\x00e\x00r\x00v\x00e\x00d\x00:\x00 \x000\x00,\x00 \x00P\x00a\x00r\x00t\x00i\x00t\x00i\x00o\x00n\x00T\x00y\x00p\x00e\x00:\x00 \x000\x00,\x00 \x00Q\x00p\x00c\x00O\x00f\x00f\x00s\x00e\x00t\x00F\x00r\x00o\x00m\x00R\x00o\x00o\x00t\x00:\x00 \x000\x00,\x00 \x00P\x00a\x00r\x00t\x00i\x00t\x00i\x00o\x00n\x00I\x00d\x00:\x00 \x00,\x00 \x00P\x00a\x00r\x00e\x00n\x00t\x00I\x00d\x00:\x00 \x00', '\x00', '\x00[\x000\x000\x00]\x001\x00A\x001\x00C\x00.\x000\x00C\x000\x008\x00:\x00:\x002\x000\x002\x006\x00-\x001\x002\x00-\x002\x004\x00 \x001\x001\x00:\x001\x001\x00:\x004\x000\x00.\x003\x008\x008\x005\x009\x008\x003\x000\x000\x00 \x00[\x00M\x00i\x00c\x00r\x00o\x00s\x00o\x00f\x00t\x00-\x00W\x00i\x00n\x00d\x00o\x00w\x00s\x00-\x00P\x00k\x00t\x00M\x00o\x00n\x00]\x00 \x00P\x00k\x00t\x00G\x00r\x00o\x00u\x00p\x00I\x00d\x00 \x006\x007\x00,\x00 \x00P\x00k\x00t\x00N\x00u\x00m\x00b\x00e\x00r\x00 \x001\x00,\x00 \x00A\x00p\x00p\x00e\x00a\x00r\x00a\x00n\x00c\x00e\x00 \x000\x00,\x00 \x00D\x00i\x00r\x00e\x00c\x00t\x00i\x00o\x00n\x00 \x00T\x00x\x00 \x00,\x00 \x00T\x00y\x00p\x00e\x00 \x00E\x00t\x00h\x00e\x00r\x00n\x00e\x00t\x00 \x00,\x00 \x00C\x00o\x00m\x00p\x00o\x00n\x00e\x00n\x00t\x00 \x005\x00,\x00 \x00E\x00d\x00g\x00e\x00 \x001\x00,\x00 \x00F\x00i\x00l\x00t\x00e\x00r\x00 \x001\x00,\x00 \x00O\x00r\x00i\x00g\x00i\x00n\x00a\x00l\x00S\x00i\x00z\x00e\x00 \x007\x001\x00,\x00 \x00L\x00o\x00g\x00g\x00e\x00d\x00S\x00i\x00z\x00e\x00 \x007\x001\x00 \x00', '\x00']
+11:11:42 proof 16: UNPROVEN "the capture does not see a query even without the filters: {'protected_port53': [], 'protected_lines': 2373, 'control_query': {'reached': True, 'seconds': 0.02, 'answers': 2, 'address': '104.20.23.154'}, 'control_port53': [], 'control_lines': 741}"
+11:11:42 cleanup: remove our filters: 0
+11:11:43 cleanup: service: stopped and deleted
+11:11:43 $ netsh advfirewall firewall delete rule name=ProxyWallPoC -> 0 Deleted 1 rule(s).
+Ok.
+11:11:43 cleanup: firewall rule: 0
+11:11:43 cleanup: remove filters again: 0
+11:11:43 cleanup: 0 filters left
+11:11:43 physical interface {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}
+11:11:43 === group killswitch on Windows-2025Server-10.0.26100-SP0, python 3.12.10
+11:11:44 cleanup: remove our filters: 0
+11:11:44 cleanup: service: no service
+11:11:44 $ netsh advfirewall firewall delete rule name=ProxyWallPoC -> 1 No rules match the specified criteria.
+11:11:44 cleanup: firewall rule: 1
+11:11:44 cleanup: remove filters again: 0
+11:11:44 cleanup: 0 filters left
+11:11:44 watchdog cannot break away from the job: PermissionError(13, 'Access is denied', None, 5, None)
+11:11:45 watchdog 7356 started, generation 4496-1798110704
+11:11:45 $ netsh advfirewall firewall add rule name=ProxyWallPoC dir=in action=allow program=C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe enable=yes profile=any -> 0 Ok.
+11:11:45 service up: {'luid': 14918723521478656, 'index': 19, 'physical': {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}, 'loop': 'ProactorEventLoop', 'pid': 5660, 'ok': True}
+11:11:45 --- proof 8: a connection opened before the filters is cut
+11:11:46 proof 8: PASS {"connect": {"reached": true, "sport": 51382, "seconds": 0.02}, "after_filters_error": "ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)", "failed_checks": []}
+11:11:46 --- proof 4: only the service and its listed child get out
+11:11:48 proof 4: PASS {"control": {"ordinary": {"reached": true, "sport": 64245, "seconds": 0.02, "data": "HTTP/1.1 301 Moved Permanently\r\nServer: "}, "service": {"reached": true, "data": "HTTP/1.1 301 Moved Permanently\r\nServer: ", "seconds": 0.015999999999991132, "ok": true}, "listed_child": {"code": 0, "output": "", "ok": true}, "unlisted_child": {"code": 0, "output": "", "ok": true}}, "filtered": {"ordinary": {"reached": false, "error": "PermissionError(13, 'An attempt was made to access a socket in a way forbidden by its access permissions', None, 10013, None)", "seconds": 0.0}, "service": {"reached": true, "data": "HTTP/1.1 301 Moved Permanently\r\nServer: ", "seconds": 0.015999999999991132, "ok": true}, "listed_child": {"code": 0, "output": "", "ok": true}, "unlisted_child": {"code": 7, "output": "curl: (7) Failed to connect to 1.1.1.1:80 after 0 ms: Could not connect to server\r\n", "ok": true}, "ordinary_unbound_captured": {"reached": true, "sport": 64253, "seconds": 0.0, "data": "HTTP/1.1 301 Moved Permanently\r\nServer: "}}, "failed_checks": []}
+11:11:48 --- proof 10: loopback guard on the helper port
+11:11:49 proof 10: PASS {"control": {"reached": true, "sport": 64255, "seconds": 0.0, "data": "helper"}, "ordinary": {"reached": false, "error": "PermissionError(13, 'An attempt was made to access a socket in a way forbidden by its access permissions', None, 10013, None)", "seconds": 0.0}, "ordinary_relay_port": {"reached": false, "error": "PermissionError(13, 'An attempt was made to access a socket in a way forbidden by its access permissions', None, 10013, None)", "seconds": 0.0}, "service": {"reached": true, "data": "helper\n", "seconds": 0.0, "ok": true}, "other_port": {"reached": true, "sport": 64260, "seconds": 0.0}, "failed_checks": []}
+11:11:49 cleanup: remove our filters: 31
+11:11:49 cleanup: service: stopped and deleted
+11:11:49 $ netsh advfirewall firewall delete rule name=ProxyWallPoC -> 0 Deleted 1 rule(s).
+Ok.
+11:11:49 cleanup: firewall rule: 0
+11:11:49 cleanup: remove filters again: 0
+11:11:49 cleanup: 0 filters left
+11:11:50 physical interface {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}
+11:11:50 === group failure on Windows-2025Server-10.0.26100-SP0, python 3.12.10
+11:11:50 cleanup: remove our filters: 0
+11:11:50 cleanup: service: no service
+11:11:50 $ netsh advfirewall firewall delete rule name=ProxyWallPoC -> 1 No rules match the specified criteria.
+11:11:50 cleanup: firewall rule: 1
+11:11:50 cleanup: remove filters again: 0
+11:11:50 cleanup: 0 filters left
+11:11:50 watchdog cannot break away from the job: PermissionError(13, 'Access is denied', None, 5, None)
+11:11:51 watchdog 2256 started, generation 7012-1798110710
+11:11:51 $ netsh advfirewall firewall add rule name=ProxyWallPoC dir=in action=allow program=C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe enable=yes profile=any -> 0 Ok.
+11:11:52 service up: {'luid': 14918723521478656, 'index': 19, 'physical': {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}, 'loop': 'ProactorEventLoop', 'pid': 7008, 'ok': True}
+11:11:52 --- proof 9: blocked traffic fails in under 3.5 s
+11:12:00 service up: {'luid': 14918723521478656, 'index': 19, 'physical': {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}, 'loop': 'ProactorEventLoop', 'pid': 3016, 'ok': True}
+11:12:01 $ taskkill /F /PID 3016 -> 0 SUCCESS: The process with PID 3016 has been terminated.
+11:12:05 proof 9: FAIL {"control_tcp": {"reached": true, "sport": 64367, "seconds": 0.02, "data": "HTTP/1.1 301 Moved Permanently\r\nServer: "}, "control_udp443": {"reached": true, "seconds": 0.0}, "stalled_service_exited": true, "cases": {"udp443_service_alive": {"reached": false, "error": "TimeoutError('timed out')", "seconds": 4.0}, "tcp_started_while_stalled": {"reached": false, "error": "ConnectionAbortedError(10053, 'An established connection was aborted by the software in your host machine', None, 10053, None)", "seconds": 1.92}, "tcp_after_stall_exit": {"reached": false, "error": "PermissionError(13, 'An attempt was made to access a socket in a way forbidden by its access permissions', None, 10013, None)", "seconds": 0.0}, "tcp_service_dead": {"reached": false, "error": "PermissionError(13, 'An attempt was made to access a socket in a way forbidden by its access permissions', None, 10013, None)", "seconds": 0.0}, "udp443_service_dead": {"reached": false, "error": "TimeoutError('timed out')", "seconds": 4.0}, "tcp_bound_service_dead": {"reached": false, "error": "PermissionError(13, 'An attempt was made to access a socket in a way forbidden by its access permissions', None, 10013, None)", "seconds": 0.0}}, "failed_checks": ["udp443_service_alive fails fast", "udp443_service_dead fails fast"]}
+11:12:05 --- proof 6: service killed: blocked, filters survive, a second process restores
+11:12:06 service up: {'luid': 14918723521478656, 'index': 19, 'physical': {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}, 'loop': 'ProactorEventLoop', 'pid': 7224, 'ok': True}
+11:12:08 $ taskkill /F /PID 7224 -> 0 SUCCESS: The process with PID 7224 has been terminated.
+11:12:08 $ C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe D:\a\proxywall\proxywall\poc\windows\cleanup.py --filters-only --results D:\a\proxywall\proxywall\results -> 0 11:12:08 cleanup: remove our filters: 31
+11:12:08 cleanup: 0 filters left
+11:12:08 proof 6: PASS {"control": {"reached": true, "sport": 64795, "seconds": 1.01, "data": "HTTP/1.1 301 Moved Permanently\r\nServer: "}, "control_bound": {"reached": true, "sport": 64798, "seconds": 0.03, "data": "HTTP/1.1 301 Moved Permanently\r\nServer: "}, "dead": {"reached": false, "error": "PermissionError(13, 'An attempt was made to access a socket in a way forbidden by its access permissions', None, 10013, None)", "seconds": 0.0}, "dead_bound": {"reached": false, "error": "PermissionError(13, 'An attempt was made to access a socket in a way forbidden by its access permissions', None, 10013, None)", "seconds": 0.0}, "filters_left": 31, "all_persistent": true, "second_process": {"code": 0, "output": "11:12:08 cleanup: remove our filters: 31\n11:12:08 cleanup: 0 filters left"}, "restored": {"reached": true, "sport": 64802, "seconds": 0.02, "data": "HTTP/1.1 301 Moved Permanently\r\nServer: "}, "failed_checks": []}
+11:12:08 --- proof 7: adapter recreated under old filters: captured or blocked
+11:12:09 service up: {'luid': 14918723521478656, 'index': 19, 'physical': {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}, 'loop': 'ProactorEventLoop', 'pid': 3504, 'ok': True}
+11:12:10 $ taskkill /F /PID 3504 -> 0 SUCCESS: The process with PID 3504 has been terminated.
+11:12:11 service up: {'luid': 14918723521478656, 'index': 19, 'physical': {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}, 'loop': 'ProactorEventLoop', 'pid': 4004, 'ok': True}
+11:12:15 proof 7: PASS {"control": {"reached": true, "sport": 65108, "seconds": 0.03, "data": "HTTP/1.1 301 Moved Permanently\r\nServer: "}, "old_luid": 14918723521478656, "new_luid": 14918723521478656, "old_filters": 31, "outcomes": [{"to": "1.1.1.1:80", "outcome": "captured", "result": {"reached": true, "sport": 65416, "seconds": 0.02}}, {"to": "8.8.8.8:443", "outcome": "captured", "result": {"reached": true, "sport": 65422, "seconds": 0.01}}, {"to": "9.9.9.9:443", "outcome": "captured", "result": {"reached": true, "sport": 65424, "seconds": 0.02}}], "bound": {"reached": false, "error": "PermissionError(13, 'An attempt was made to access a socket in a way forbidden by its access permissions', None, 10013, None)", "seconds": 0.0}, "failed_checks": []}
+11:12:15 cleanup: remove our filters: 0
+11:12:16 cleanup: service: stopped and deleted
+11:12:16 $ netsh advfirewall firewall delete rule name=ProxyWallPoC -> 0 Deleted 1 rule(s).
+Ok.
+11:12:16 cleanup: firewall rule: 0
+11:12:16 cleanup: remove filters again: 0
+11:12:16 cleanup: 0 filters left
+11:12:16 physical interface {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}
+11:12:17 === group throughput on Windows-2025Server-10.0.26100-SP0, python 3.12.10
+11:12:17 cleanup: remove our filters: 0
+11:12:17 cleanup: service: no service
+11:12:17 $ netsh advfirewall firewall delete rule name=ProxyWallPoC -> 1 No rules match the specified criteria.
+11:12:17 cleanup: firewall rule: 1
+11:12:17 cleanup: remove filters again: 0
+11:12:17 cleanup: 0 filters left
+11:12:17 watchdog cannot break away from the job: PermissionError(13, 'Access is denied', None, 5, None)
+11:12:18 watchdog 2864 started, generation 8764-1798110737
+11:12:18 $ netsh advfirewall firewall add rule name=ProxyWallPoC dir=in action=allow program=C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe enable=yes profile=any -> 0 Ok.
+11:12:19 service up: {'luid': 14918723521478656, 'index': 19, 'physical': {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}, 'loop': 'ProactorEventLoop', 'pid': 4276, 'ok': True}
+11:12:19 --- proof 13: throughput
+11:12:27 throughput at MTU 1500: {'relay': {'bytes': 25000179, 'seconds': 0.72, 'mbit_per_s': 278.2, 'status': 'HTTP/1.1 200 OK'}, 'local': {'bytes': 200000000, 'seconds': 5.42, 'mbit_per_s': 295.1}, 'full_checksums': False}
+11:12:34 throughput at MTU 9000: {'relay': {'bytes': 25000177, 'seconds': 0.58, 'mbit_per_s': 346.0, 'status': 'HTTP/1.1 200 OK'}, 'local': {'bytes': 200000000, 'seconds': 4.42, 'mbit_per_s': 361.8}, 'full_checksums': False}
+11:12:40 throughput at MTU 65535: {'relay': {'bytes': 25000177, 'seconds': 0.59, 'mbit_per_s': 336.7, 'status': 'HTTP/1.1 200 OK'}, 'local': {'bytes': 200000000, 'seconds': 4.22, 'mbit_per_s': 379.2}, 'full_checksums': False}
+11:12:40 proof 13: PASS {"direct": {"bytes": 25000172, "seconds": 0.06, "mbit_per_s": 3225.8, "status": "HTTP/1.1 200 OK"}, "mtu_1500": {"relay": {"bytes": 25000179, "seconds": 0.72, "mbit_per_s": 278.2, "status": "HTTP/1.1 200 OK"}, "local": {"bytes": 200000000, "seconds": 5.42, "mbit_per_s": 295.1}, "full_checksums": false}, "mtu_9000": {"relay": {"bytes": 25000177, "seconds": 0.58, "mbit_per_s": 346.0, "status": "HTTP/1.1 200 OK"}, "local": {"bytes": 200000000, "seconds": 4.42, "mbit_per_s": 361.8}, "full_checksums": false}, "mtu_65535": {"relay": {"bytes": 25000177, "seconds": 0.59, "mbit_per_s": 336.7, "status": "HTTP/1.1 200 OK"}, "local": {"bytes": 200000000, "seconds": 4.22, "mbit_per_s": 379.2}, "full_checksums": false}, "failed_checks": []}
+11:12:40 cleanup: remove our filters: 31
+11:12:41 cleanup: service: stopped and deleted
+11:12:41 $ netsh advfirewall firewall delete rule name=ProxyWallPoC -> 0 Deleted 1 rule(s).
+Ok.
+11:12:41 cleanup: firewall rule: 0
+11:12:41 cleanup: remove filters again: 0
+11:12:41 cleanup: 0 filters left
+11:12:41 physical interface {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}
+11:12:41 === group attempts on Windows-2025Server-10.0.26100-SP0, python 3.12.10
+11:12:42 cleanup: remove our filters: 0
+11:12:42 cleanup: service: no service
+11:12:42 $ netsh advfirewall firewall delete rule name=ProxyWallPoC -> 1 No rules match the specified criteria.
+11:12:42 cleanup: firewall rule: 1
+11:12:42 cleanup: remove filters again: 0
+11:12:42 cleanup: 0 filters left
+11:12:42 watchdog cannot break away from the job: PermissionError(13, 'Access is denied', None, 5, None)
+11:12:43 watchdog 3592 started, generation 5960-1798110762
+11:12:43 $ netsh advfirewall firewall add rule name=ProxyWallPoC dir=in action=allow program=C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe enable=yes profile=any -> 0 Ok.
+11:12:43 service up: {'luid': 14918723521478656, 'index': 19, 'physical': {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}, 'loop': 'ProactorEventLoop', 'pid': 6700, 'ok': True}
+11:12:43 --- proof 14: no IPv6 leak
+11:12:44 proof 14: UNPROVEN "the runner has no IPv6: {'reached': False, 'error': \"OSError(10051, 'A socket operation was attempted to an unreachable network', None, 10051, None)\", 'seconds': 0.0}"
+11:12:44 --- proof 15: forwarded (container) traffic is blocked
+11:12:44 $ docker image inspect --format {{.Id}} mcr.microsoft.com/windows/nanoserver:ltsc2025 -> 0 sha256:7ac04cb6ec79c2184f825c3ab5a9b74ae3eb60a13fc62fc86bdcb5159ccf3300
+11:12:48 $ docker run --rm mcr.microsoft.com/windows/nanoserver:ltsc2025 curl.exe -sS -m 8 -o NUL http://1.1.1.1/ -> 0 
+11:12:50 $ docker run --rm mcr.microsoft.com/windows/nanoserver:ltsc2025 curl.exe -sS -m 8 -o NUL http://1.1.1.1/ -> 7 curl: (7) Failed to connect to 1.1.1.1:80 after 1 ms: Could not connect to server
+11:12:51 proof 15: PASS {"control": {"code": 0, "output": ""}, "filtered": {"code": 7, "output": "curl: (7) Failed to connect to 1.1.1.1:80 after 1 ms: Could not connect to server"}, "status": {"counters": {"not-ipv4-or-fragment": 59, "other-source": 0, "other-protocol": 18, "no-flow": 0, "rejected-udp": 56, "out": 14, "back": 12, "ports-exhausted": 0}, "flows": 6, "full_checksums": false, "captured": 2, "dial_errors": [], "ok": true}, "failed_checks": []}
+11:12:51 cleanup: remove our filters: 0
+11:12:52 cleanup: service: stopped and deleted
+11:12:52 $ netsh advfirewall firewall delete rule name=ProxyWallPoC -> 0 Deleted 1 rule(s).
+Ok.
+11:12:52 cleanup: firewall rule: 0
+11:12:52 cleanup: remove filters again: 0
+11:12:52 cleanup: 0 filters left
+
+===== service.log =====
+11:11:19 loop ProactorEventLoop, python C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe, prefix C:\hostedtoolcache\windows\Python\3.12.10\x64, venv False
+11:11:19 service SID S-1-5-80-1362487324-1321961167-2972787-1472601393-2375196068
+11:11:19 $ sc showsid ProxyWall -> 0 NAME: ProxyWall
+SERVICE SID: S-1-5-80-1362487324-1321961167-2972787-1472601393-2375196068
+STATUS: Active
+11:11:19 physical interface {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}
+11:11:19 wintun[0] Installing driver 0.14
+11:11:19 wintun[0] Extracting driver
+11:11:19 wintun[0] Installing driver
+11:11:19 wintun[0] Creating adapter
+11:11:20 wintun adapter created, driver version 0x0000000E
+11:11:20 adapter LUID 0x0035008000000000 interface index 19
+11:11:20 packets: {'not-ipv4-or-fragment': 0, 'other-source': 0, 'other-protocol': 0, 'no-flow': 0, 'rejected-udp': 0, 'out': 0, 'back': 0, 'ports-exhausted': 0}, flows 0
+11:11:20 $ netsh interface ipv4 set interface interface=19 metric=1 dadtransmits=0 routerdiscovery=disabled -> 0 Ok.
+11:11:20 $ netsh interface ipv4 set address name=19 source=static address=192.0.2.1 mask=255.255.255.0 -> 0 
+11:11:20 $ netsh interface ipv4 set subinterface interface=19 mtu=1500 store=active -> 0 Ok.
+11:11:20 running
+11:11:20 control: {'cmd': 'ping'}
+11:11:20 control: {'cmd': 'down'}
+11:11:20 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:20 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:20 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:11:20 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:20 control: {'filters': True, 'routes': True, 'cmd': 'up'}
+11:11:20 filter 80673 added: weight 15 action 0x1002 permit service SID and path [connect4]
+11:11:20 filter 80674 added: weight 15 action 0x1002 permit service SID and path [accept4]
+11:11:20 filter 80675 added: weight 15 action 0x1002 permit service SID and path [connect6]
+11:11:20 filter 80676 added: weight 15 action 0x1002 permit service SID and path [accept6]
+11:11:20 filter 80677 added: weight 14 action 0x1001 block guarded ports on loopback [connect4]
+11:11:20 filter 80678 added: weight 14 action 0x1001 block guarded ports on loopback [connect6]
+11:11:20 filter 80679 added: weight 14 action 0x1001 block guarded ports on the adapter address [connect4]
+11:11:20 filter 80680 added: weight 13 action 0x1002 permit loopback [connect4]
+11:11:20 filter 80681 added: weight 13 action 0x1002 permit loopback [accept4]
+11:11:20 filter 80682 added: weight 13 action 0x1002 permit loopback [connect6]
+11:11:20 filter 80683 added: weight 13 action 0x1002 permit loopback [accept6]
+11:11:20 filter 80684 added: weight 12 action 0x1002 permit the adapter [connect4]
+11:11:20 filter 80685 added: weight 12 action 0x1002 permit the adapter [accept4]
+11:11:20 filter 80686 added: weight 12 action 0x1002 permit the adapter [connect6]
+11:11:20 filter 80687 added: weight 12 action 0x1002 permit the adapter [accept6]
+11:11:20 filter 80688 added: weight 11 action 0x1001 block port 53 [connect4]
+11:11:20 filter 80689 added: weight 11 action 0x1001 block port 53 [accept4]
+11:11:20 filter 80690 added: weight 11 action 0x1001 block port 53 [connect6]
+11:11:20 filter 80691 added: weight 11 action 0x1001 block port 53 [accept6]
+11:11:20 filter 80692 added: weight 10 action 0x1002 permit DHCPv4 [connect4]
+11:11:20 filter 80693 added: weight 10 action 0x1002 permit DHCPv4 [accept4]
+11:11:20 filter 80694 added: weight 10 action 0x1002 permit DHCPv6 [connect6]
+11:11:20 filter 80695 added: weight 10 action 0x1002 permit DHCPv6 [accept6]
+11:11:20 filter 80696 added: weight 10 action 0x1002 permit LAN v4 [connect4]
+11:11:20 filter 80697 added: weight 10 action 0x1002 permit LAN v4 [accept4]
+11:11:20 filter 80698 added: weight 10 action 0x1002 permit LAN v6 [connect6]
+11:11:20 filter 80699 added: weight 10 action 0x1002 permit LAN v6 [accept6]
+11:11:20 filter 80700 added: weight 0 action 0x1001 block everything else [connect4]
+11:11:20 filter 80701 added: weight 0 action 0x1001 block everything else [accept4]
+11:11:20 filter 80702 added: weight 0 action 0x1001 block everything else [connect6]
+11:11:20 filter 80703 added: weight 0 action 0x1001 block everything else [accept6]
+11:11:21 $ netsh interface ipv4 add route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:11:21 $ netsh interface ipv4 add route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:11:21 $ netsh interface ipv4 set dnsservers name=19 source=static address=192.0.2.2 register=none validate=no -> 0 
+11:11:21 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:21 control: {'cmd': 'ping'}
+11:11:21 control: {'sport': 50138, 'cmd': 'seen'}
+11:11:21 control: {'cmd': 'status'}
+11:11:21 control: {'cmd': 'status'}
+11:11:22 control: {'cmd': 'status'}
+11:11:22 control: {'sport': 50140, 'cmd': 'seen'}
+11:11:28 control: {'cmd': 'status'}
+11:11:28 control: {'cmd': 'ping'}
+11:11:28 control: {'args': ['cmd', '/c', 'echo', 'hello'], 'cmd': 'child'}
+11:11:29 control: {'cmd': 'status'}
+11:11:29 stopping
+11:11:29 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 0 Ok.
+11:11:29 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 0 Ok.
+11:11:29 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:11:29 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:32 loop ProactorEventLoop, python C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe, prefix C:\hostedtoolcache\windows\Python\3.12.10\x64, venv False
+11:11:32 service SID S-1-5-80-1362487324-1321961167-2972787-1472601393-2375196068
+11:11:32 $ sc showsid ProxyWall -> 0 NAME: ProxyWall
+SERVICE SID: S-1-5-80-1362487324-1321961167-2972787-1472601393-2375196068
+STATUS: Active
+11:11:32 physical interface {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}
+11:11:32 wintun[0] Using existing driver 0.14
+11:11:32 wintun[0] Creating adapter
+11:11:32 wintun adapter created, driver version 0x0000000E
+11:11:32 adapter LUID 0x0035008000000000 interface index 19
+11:11:32 packets: {'not-ipv4-or-fragment': 0, 'other-source': 0, 'other-protocol': 0, 'no-flow': 0, 'rejected-udp': 0, 'out': 0, 'back': 0, 'ports-exhausted': 0}, flows 0
+11:11:32 $ netsh interface ipv4 set interface interface=19 metric=1 dadtransmits=0 routerdiscovery=disabled -> 0 Ok.
+11:11:32 $ netsh interface ipv4 set address name=19 source=static address=192.0.2.1 mask=255.255.255.0 -> 0 
+11:11:32 $ netsh interface ipv4 set subinterface interface=19 mtu=1500 store=active -> 0 Ok.
+11:11:32 running
+11:11:32 control: {'cmd': 'ping'}
+11:11:32 control: {'cmd': 'down'}
+11:11:32 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:32 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:32 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:11:32 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:32 control: {'cmd': 'down'}
+11:11:32 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:33 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:33 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:11:33 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:33 control: {'filters': True, 'routes': True, 'lan_extra': ['168.63.129.16/32'], 'cmd': 'up'}
+11:11:33 filter 81986 added: weight 15 action 0x1002 permit service SID and path [connect4]
+11:11:33 filter 81987 added: weight 15 action 0x1002 permit service SID and path [accept4]
+11:11:33 filter 81988 added: weight 15 action 0x1002 permit service SID and path [connect6]
+11:11:33 filter 81989 added: weight 15 action 0x1002 permit service SID and path [accept6]
+11:11:33 filter 81990 added: weight 14 action 0x1001 block guarded ports on loopback [connect4]
+11:11:33 filter 81991 added: weight 14 action 0x1001 block guarded ports on loopback [connect6]
+11:11:33 filter 81992 added: weight 14 action 0x1001 block guarded ports on the adapter address [connect4]
+11:11:33 filter 81993 added: weight 13 action 0x1002 permit loopback [connect4]
+11:11:33 filter 81994 added: weight 13 action 0x1002 permit loopback [accept4]
+11:11:33 filter 81995 added: weight 13 action 0x1002 permit loopback [connect6]
+11:11:33 filter 81996 added: weight 13 action 0x1002 permit loopback [accept6]
+11:11:33 filter 81997 added: weight 12 action 0x1002 permit the adapter [connect4]
+11:11:33 filter 81998 added: weight 12 action 0x1002 permit the adapter [accept4]
+11:11:33 filter 81999 added: weight 12 action 0x1002 permit the adapter [connect6]
+11:11:33 filter 82000 added: weight 12 action 0x1002 permit the adapter [accept6]
+11:11:33 filter 82001 added: weight 11 action 0x1001 block port 53 [connect4]
+11:11:33 filter 82002 added: weight 11 action 0x1001 block port 53 [accept4]
+11:11:33 filter 82003 added: weight 11 action 0x1001 block port 53 [connect6]
+11:11:33 filter 82004 added: weight 11 action 0x1001 block port 53 [accept6]
+11:11:33 filter 82005 added: weight 10 action 0x1002 permit DHCPv4 [connect4]
+11:11:33 filter 82006 added: weight 10 action 0x1002 permit DHCPv4 [accept4]
+11:11:33 filter 82007 added: weight 10 action 0x1002 permit DHCPv6 [connect6]
+11:11:33 filter 82008 added: weight 10 action 0x1002 permit DHCPv6 [accept6]
+11:11:33 filter 82009 added: weight 10 action 0x1002 permit LAN v4 [connect4]
+11:11:33 filter 82010 added: weight 10 action 0x1002 permit LAN v4 [accept4]
+11:11:33 filter 82011 added: weight 10 action 0x1002 permit LAN v6 [connect6]
+11:11:33 filter 82012 added: weight 10 action 0x1002 permit LAN v6 [accept6]
+11:11:33 filter 82013 added: weight 0 action 0x1001 block everything else [connect4]
+11:11:33 filter 82014 added: weight 0 action 0x1001 block everything else [accept4]
+11:11:33 filter 82015 added: weight 0 action 0x1001 block everything else [connect6]
+11:11:33 filter 82016 added: weight 0 action 0x1001 block everything else [accept6]
+11:11:33 $ netsh interface ipv4 add route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:11:33 $ netsh interface ipv4 add route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:11:33 $ netsh interface ipv4 set dnsservers name=19 source=static address=192.0.2.2 register=none validate=no -> 0 
+11:11:33 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:33 control: {'cmd': 'ping'}
+11:11:33 control: {'on': False, 'cmd': 'dns_forward'}
+11:11:33 control: {'cmd': 'down'}
+11:11:33 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 0 Ok.
+11:11:34 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 0 Ok.
+11:11:34 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:11:34 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:34 control: {'filters': True, 'routes': True, 'lan_extra': ['168.63.129.16/32'], 'cmd': 'up'}
+11:11:34 filter 82017 added: weight 15 action 0x1002 permit service SID and path [connect4]
+11:11:34 filter 82018 added: weight 15 action 0x1002 permit service SID and path [accept4]
+11:11:34 filter 82019 added: weight 15 action 0x1002 permit service SID and path [connect6]
+11:11:34 filter 82020 added: weight 15 action 0x1002 permit service SID and path [accept6]
+11:11:34 filter 82021 added: weight 14 action 0x1001 block guarded ports on loopback [connect4]
+11:11:34 filter 82022 added: weight 14 action 0x1001 block guarded ports on loopback [connect6]
+11:11:34 filter 82023 added: weight 14 action 0x1001 block guarded ports on the adapter address [connect4]
+11:11:34 filter 82024 added: weight 13 action 0x1002 permit loopback [connect4]
+11:11:34 filter 82025 added: weight 13 action 0x1002 permit loopback [accept4]
+11:11:34 filter 82026 added: weight 13 action 0x1002 permit loopback [connect6]
+11:11:34 filter 82027 added: weight 13 action 0x1002 permit loopback [accept6]
+11:11:34 filter 82028 added: weight 12 action 0x1002 permit the adapter [connect4]
+11:11:34 filter 82029 added: weight 12 action 0x1002 permit the adapter [accept4]
+11:11:34 filter 82030 added: weight 12 action 0x1002 permit the adapter [connect6]
+11:11:34 filter 82031 added: weight 12 action 0x1002 permit the adapter [accept6]
+11:11:34 filter 82032 added: weight 11 action 0x1001 block port 53 [connect4]
+11:11:34 filter 82033 added: weight 11 action 0x1001 block port 53 [accept4]
+11:11:34 filter 82034 added: weight 11 action 0x1001 block port 53 [connect6]
+11:11:34 filter 82035 added: weight 11 action 0x1001 block port 53 [accept6]
+11:11:34 filter 82036 added: weight 10 action 0x1002 permit DHCPv4 [connect4]
+11:11:34 filter 82037 added: weight 10 action 0x1002 permit DHCPv4 [accept4]
+11:11:34 filter 82038 added: weight 10 action 0x1002 permit DHCPv6 [connect6]
+11:11:34 filter 82039 added: weight 10 action 0x1002 permit DHCPv6 [accept6]
+11:11:34 filter 82040 added: weight 10 action 0x1002 permit LAN v4 [connect4]
+11:11:34 filter 82041 added: weight 10 action 0x1002 permit LAN v4 [accept4]
+11:11:34 filter 82042 added: weight 10 action 0x1002 permit LAN v6 [connect6]
+11:11:34 filter 82043 added: weight 10 action 0x1002 permit LAN v6 [accept6]
+11:11:34 filter 82044 added: weight 0 action 0x1001 block everything else [connect4]
+11:11:34 filter 82045 added: weight 0 action 0x1001 block everything else [accept4]
+11:11:34 filter 82046 added: weight 0 action 0x1001 block everything else [connect6]
+11:11:34 filter 82047 added: weight 0 action 0x1001 block everything else [accept6]
+11:11:34 $ netsh interface ipv4 add route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:11:34 $ netsh interface ipv4 add route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:11:34 $ netsh interface ipv4 set dnsservers name=19 source=static address=192.0.2.2 register=none validate=no -> 0 
+11:11:34 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:34 control: {'cmd': 'ping'}
+11:11:39 control: {'on': True, 'cmd': 'dns_forward'}
+11:11:39 control: {'cmd': 'down'}
+11:11:40 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 0 Ok.
+11:11:40 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 0 Ok.
+11:11:40 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:11:40 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:42 stopping
+11:11:42 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:42 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:42 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:11:42 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:45 loop ProactorEventLoop, python C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe, prefix C:\hostedtoolcache\windows\Python\3.12.10\x64, venv False
+11:11:45 service SID S-1-5-80-1362487324-1321961167-2972787-1472601393-2375196068
+11:11:45 $ sc showsid ProxyWall -> 0 NAME: ProxyWall
+SERVICE SID: S-1-5-80-1362487324-1321961167-2972787-1472601393-2375196068
+STATUS: Active
+11:11:45 physical interface {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}
+11:11:45 wintun[0] Using existing driver 0.14
+11:11:45 wintun[0] Creating adapter
+11:11:45 wintun adapter created, driver version 0x0000000E
+11:11:45 adapter LUID 0x0035008000000000 interface index 19
+11:11:45 packets: {'not-ipv4-or-fragment': 0, 'other-source': 0, 'other-protocol': 0, 'no-flow': 0, 'rejected-udp': 0, 'out': 0, 'back': 0, 'ports-exhausted': 0}, flows 0
+11:11:45 $ netsh interface ipv4 set interface interface=19 metric=1 dadtransmits=0 routerdiscovery=disabled -> 0 Ok.
+11:11:45 $ netsh interface ipv4 set address name=19 source=static address=192.0.2.1 mask=255.255.255.0 -> 0 
+11:11:45 $ netsh interface ipv4 set subinterface interface=19 mtu=1500 store=active -> 0 Ok.
+11:11:45 running
+11:11:45 control: {'cmd': 'ping'}
+11:11:45 control: {'cmd': 'down'}
+11:11:45 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:46 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:46 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:11:46 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:46 control: {'cmd': 'down'}
+11:11:46 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:46 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:46 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:11:46 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:46 control: {'filters': True, 'routes': False, 'cmd': 'up'}
+11:11:46 filter 83464 added: weight 15 action 0x1002 permit service SID and path [connect4]
+11:11:46 filter 83465 added: weight 15 action 0x1002 permit service SID and path [accept4]
+11:11:46 filter 83466 added: weight 15 action 0x1002 permit service SID and path [connect6]
+11:11:46 filter 83467 added: weight 15 action 0x1002 permit service SID and path [accept6]
+11:11:46 filter 83468 added: weight 14 action 0x1001 block guarded ports on loopback [connect4]
+11:11:46 filter 83469 added: weight 14 action 0x1001 block guarded ports on loopback [connect6]
+11:11:46 filter 83470 added: weight 14 action 0x1001 block guarded ports on the adapter address [connect4]
+11:11:46 filter 83471 added: weight 13 action 0x1002 permit loopback [connect4]
+11:11:46 filter 83472 added: weight 13 action 0x1002 permit loopback [accept4]
+11:11:46 filter 83473 added: weight 13 action 0x1002 permit loopback [connect6]
+11:11:46 filter 83474 added: weight 13 action 0x1002 permit loopback [accept6]
+11:11:46 filter 83475 added: weight 12 action 0x1002 permit the adapter [connect4]
+11:11:46 filter 83476 added: weight 12 action 0x1002 permit the adapter [accept4]
+11:11:46 filter 83477 added: weight 12 action 0x1002 permit the adapter [connect6]
+11:11:46 filter 83478 added: weight 12 action 0x1002 permit the adapter [accept6]
+11:11:46 filter 83479 added: weight 11 action 0x1001 block port 53 [connect4]
+11:11:46 filter 83480 added: weight 11 action 0x1001 block port 53 [accept4]
+11:11:46 filter 83481 added: weight 11 action 0x1001 block port 53 [connect6]
+11:11:46 filter 83482 added: weight 11 action 0x1001 block port 53 [accept6]
+11:11:46 filter 83483 added: weight 10 action 0x1002 permit DHCPv4 [connect4]
+11:11:46 filter 83484 added: weight 10 action 0x1002 permit DHCPv4 [accept4]
+11:11:46 filter 83485 added: weight 10 action 0x1002 permit DHCPv6 [connect6]
+11:11:46 filter 83486 added: weight 10 action 0x1002 permit DHCPv6 [accept6]
+11:11:46 filter 83487 added: weight 10 action 0x1002 permit LAN v4 [connect4]
+11:11:46 filter 83488 added: weight 10 action 0x1002 permit LAN v4 [accept4]
+11:11:46 filter 83489 added: weight 10 action 0x1002 permit LAN v6 [connect6]
+11:11:46 filter 83490 added: weight 10 action 0x1002 permit LAN v6 [accept6]
+11:11:46 filter 83491 added: weight 0 action 0x1001 block everything else [connect4]
+11:11:46 filter 83492 added: weight 0 action 0x1001 block everything else [accept4]
+11:11:46 filter 83493 added: weight 0 action 0x1001 block everything else [connect6]
+11:11:46 filter 83494 added: weight 0 action 0x1001 block everything else [accept6]
+11:11:46 control: {'cmd': 'down'}
+11:11:46 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:46 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:46 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:11:46 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:46 control: {'cmd': 'down'}
+11:11:47 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:47 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:47 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:11:47 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:47 control: {'host': '1.1.1.1', 'port': 80, 'cmd': 'dial'}
+11:11:47 control: {'args': ['C:\\Windows\\System32\\curl.exe', '-sS', '-o', 'NUL', '-m', '6', '--interface', '10.1.0.100', 'http://1.1.1.1/'], 'cmd': 'child'}
+11:11:47 control: {'args': ['C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\proxywall-unlisted-curl.exe', '-sS', '-o', 'NUL', '-m', '6', '--interface', '10.1.0.100', 'http://1.1.1.1/'], 'cmd': 'child'}
+11:11:47 control: {'cmd': 'down'}
+11:11:47 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:47 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:47 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:11:47 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:47 control: {'filters': True, 'routes': True, 'cmd': 'up'}
+11:11:47 filter 83559 added: weight 15 action 0x1002 permit service SID and path [connect4]
+11:11:47 filter 83560 added: weight 15 action 0x1002 permit service SID and path [accept4]
+11:11:47 filter 83561 added: weight 15 action 0x1002 permit service SID and path [connect6]
+11:11:47 filter 83562 added: weight 15 action 0x1002 permit service SID and path [accept6]
+11:11:47 filter 83563 added: weight 14 action 0x1001 block guarded ports on loopback [connect4]
+11:11:47 filter 83564 added: weight 14 action 0x1001 block guarded ports on loopback [connect6]
+11:11:47 filter 83565 added: weight 14 action 0x1001 block guarded ports on the adapter address [connect4]
+11:11:47 filter 83566 added: weight 13 action 0x1002 permit loopback [connect4]
+11:11:47 filter 83567 added: weight 13 action 0x1002 permit loopback [accept4]
+11:11:47 filter 83568 added: weight 13 action 0x1002 permit loopback [connect6]
+11:11:47 filter 83569 added: weight 13 action 0x1002 permit loopback [accept6]
+11:11:47 filter 83570 added: weight 12 action 0x1002 permit the adapter [connect4]
+11:11:47 filter 83571 added: weight 12 action 0x1002 permit the adapter [accept4]
+11:11:47 filter 83572 added: weight 12 action 0x1002 permit the adapter [connect6]
+11:11:47 filter 83573 added: weight 12 action 0x1002 permit the adapter [accept6]
+11:11:47 filter 83574 added: weight 11 action 0x1001 block port 53 [connect4]
+11:11:47 filter 83575 added: weight 11 action 0x1001 block port 53 [accept4]
+11:11:47 filter 83576 added: weight 11 action 0x1001 block port 53 [connect6]
+11:11:47 filter 83577 added: weight 11 action 0x1001 block port 53 [accept6]
+11:11:47 filter 83578 added: weight 10 action 0x1002 permit DHCPv4 [connect4]
+11:11:47 filter 83579 added: weight 10 action 0x1002 permit DHCPv4 [accept4]
+11:11:47 filter 83580 added: weight 10 action 0x1002 permit DHCPv6 [connect6]
+11:11:47 filter 83581 added: weight 10 action 0x1002 permit DHCPv6 [accept6]
+11:11:47 filter 83582 added: weight 10 action 0x1002 permit LAN v4 [connect4]
+11:11:47 filter 83583 added: weight 10 action 0x1002 permit LAN v4 [accept4]
+11:11:47 filter 83584 added: weight 10 action 0x1002 permit LAN v6 [connect6]
+11:11:47 filter 83585 added: weight 10 action 0x1002 permit LAN v6 [accept6]
+11:11:47 filter 83586 added: weight 0 action 0x1001 block everything else [connect4]
+11:11:47 filter 83587 added: weight 0 action 0x1001 block everything else [accept4]
+11:11:47 filter 83588 added: weight 0 action 0x1001 block everything else [connect6]
+11:11:47 filter 83589 added: weight 0 action 0x1001 block everything else [accept6]
+11:11:47 $ netsh interface ipv4 add route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:11:47 $ netsh interface ipv4 add route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:11:48 $ netsh interface ipv4 set dnsservers name=19 source=static address=192.0.2.2 register=none validate=no -> 0 
+11:11:48 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:48 control: {'cmd': 'ping'}
+11:11:48 control: {'host': '1.1.1.1', 'port': 80, 'cmd': 'dial'}
+11:11:48 control: {'args': ['C:\\Windows\\System32\\curl.exe', '-sS', '-o', 'NUL', '-m', '6', '--interface', '10.1.0.100', 'http://1.1.1.1/'], 'cmd': 'child'}
+11:11:48 control: {'args': ['C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\proxywall-unlisted-curl.exe', '-sS', '-o', 'NUL', '-m', '6', '--interface', '10.1.0.100', 'http://1.1.1.1/'], 'cmd': 'child'}
+11:11:48 control: {'cmd': 'down'}
+11:11:48 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 0 Ok.
+11:11:48 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 0 Ok.
+11:11:48 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:11:48 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:48 control: {'cmd': 'down'}
+11:11:48 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:48 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:48 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:11:48 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:48 control: {'filters': True, 'routes': True, 'cmd': 'up'}
+11:11:48 filter 83590 added: weight 15 action 0x1002 permit service SID and path [connect4]
+11:11:48 filter 83591 added: weight 15 action 0x1002 permit service SID and path [accept4]
+11:11:48 filter 83592 added: weight 15 action 0x1002 permit service SID and path [connect6]
+11:11:48 filter 83593 added: weight 15 action 0x1002 permit service SID and path [accept6]
+11:11:48 filter 83594 added: weight 14 action 0x1001 block guarded ports on loopback [connect4]
+11:11:48 filter 83595 added: weight 14 action 0x1001 block guarded ports on loopback [connect6]
+11:11:48 filter 83596 added: weight 14 action 0x1001 block guarded ports on the adapter address [connect4]
+11:11:48 filter 83597 added: weight 13 action 0x1002 permit loopback [connect4]
+11:11:48 filter 83598 added: weight 13 action 0x1002 permit loopback [accept4]
+11:11:48 filter 83599 added: weight 13 action 0x1002 permit loopback [connect6]
+11:11:48 filter 83600 added: weight 13 action 0x1002 permit loopback [accept6]
+11:11:48 filter 83601 added: weight 12 action 0x1002 permit the adapter [connect4]
+11:11:48 filter 83602 added: weight 12 action 0x1002 permit the adapter [accept4]
+11:11:48 filter 83603 added: weight 12 action 0x1002 permit the adapter [connect6]
+11:11:48 filter 83604 added: weight 12 action 0x1002 permit the adapter [accept6]
+11:11:48 filter 83605 added: weight 11 action 0x1001 block port 53 [connect4]
+11:11:48 filter 83606 added: weight 11 action 0x1001 block port 53 [accept4]
+11:11:48 filter 83607 added: weight 11 action 0x1001 block port 53 [connect6]
+11:11:48 filter 83608 added: weight 11 action 0x1001 block port 53 [accept6]
+11:11:48 filter 83609 added: weight 10 action 0x1002 permit DHCPv4 [connect4]
+11:11:48 filter 83610 added: weight 10 action 0x1002 permit DHCPv4 [accept4]
+11:11:48 filter 83611 added: weight 10 action 0x1002 permit DHCPv6 [connect6]
+11:11:48 filter 83612 added: weight 10 action 0x1002 permit DHCPv6 [accept6]
+11:11:48 filter 83613 added: weight 10 action 0x1002 permit LAN v4 [connect4]
+11:11:48 filter 83614 added: weight 10 action 0x1002 permit LAN v4 [accept4]
+11:11:48 filter 83615 added: weight 10 action 0x1002 permit LAN v6 [connect6]
+11:11:48 filter 83616 added: weight 10 action 0x1002 permit LAN v6 [accept6]
+11:11:48 filter 83617 added: weight 0 action 0x1001 block everything else [connect4]
+11:11:48 filter 83618 added: weight 0 action 0x1001 block everything else [accept4]
+11:11:48 filter 83619 added: weight 0 action 0x1001 block everything else [connect6]
+11:11:48 filter 83620 added: weight 0 action 0x1001 block everything else [accept6]
+11:11:48 $ netsh interface ipv4 add route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:11:49 $ netsh interface ipv4 add route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:11:49 $ netsh interface ipv4 set dnsservers name=19 source=static address=192.0.2.2 register=none validate=no -> 0 
+11:11:49 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:49 control: {'cmd': 'ping'}
+11:11:49 control: {'host': '127.0.0.1', 'port': 15100, 'interface': False, 'cmd': 'dial'}
+11:11:49 stopping
+11:11:49 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 0 Ok.
+11:11:49 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 0 Ok.
+11:11:49 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:11:49 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:52 loop ProactorEventLoop, python C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe, prefix C:\hostedtoolcache\windows\Python\3.12.10\x64, venv False
+11:11:52 service SID S-1-5-80-1362487324-1321961167-2972787-1472601393-2375196068
+11:11:52 $ sc showsid ProxyWall -> 0 NAME: ProxyWall
+SERVICE SID: S-1-5-80-1362487324-1321961167-2972787-1472601393-2375196068
+STATUS: Active
+11:11:52 physical interface {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}
+11:11:52 wintun[0] Using existing driver 0.14
+11:11:52 wintun[0] Creating adapter
+11:11:52 wintun adapter created, driver version 0x0000000E
+11:11:52 adapter LUID 0x0035008000000000 interface index 19
+11:11:52 packets: {'not-ipv4-or-fragment': 0, 'other-source': 0, 'other-protocol': 0, 'no-flow': 0, 'rejected-udp': 0, 'out': 0, 'back': 0, 'ports-exhausted': 0}, flows 0
+11:11:52 $ netsh interface ipv4 set interface interface=19 metric=1 dadtransmits=0 routerdiscovery=disabled -> 0 Ok.
+11:11:52 $ netsh interface ipv4 set address name=19 source=static address=192.0.2.1 mask=255.255.255.0 -> 0 
+11:11:52 $ netsh interface ipv4 set subinterface interface=19 mtu=1500 store=active -> 0 Ok.
+11:11:52 running
+11:11:52 control: {'cmd': 'ping'}
+11:11:52 control: {'cmd': 'down'}
+11:11:52 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:52 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:52 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:11:52 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:52 control: {'cmd': 'down'}
+11:11:52 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:53 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:11:53 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:11:53 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:53 control: {'filters': True, 'routes': True, 'cmd': 'up'}
+11:11:53 filter 84845 added: weight 15 action 0x1002 permit service SID and path [connect4]
+11:11:53 filter 84846 added: weight 15 action 0x1002 permit service SID and path [accept4]
+11:11:53 filter 84847 added: weight 15 action 0x1002 permit service SID and path [connect6]
+11:11:53 filter 84848 added: weight 15 action 0x1002 permit service SID and path [accept6]
+11:11:53 filter 84849 added: weight 14 action 0x1001 block guarded ports on loopback [connect4]
+11:11:53 filter 84850 added: weight 14 action 0x1001 block guarded ports on loopback [connect6]
+11:11:53 filter 84851 added: weight 14 action 0x1001 block guarded ports on the adapter address [connect4]
+11:11:53 filter 84852 added: weight 13 action 0x1002 permit loopback [connect4]
+11:11:53 filter 84853 added: weight 13 action 0x1002 permit loopback [accept4]
+11:11:53 filter 84854 added: weight 13 action 0x1002 permit loopback [connect6]
+11:11:53 filter 84855 added: weight 13 action 0x1002 permit loopback [accept6]
+11:11:53 filter 84856 added: weight 12 action 0x1002 permit the adapter [connect4]
+11:11:53 filter 84857 added: weight 12 action 0x1002 permit the adapter [accept4]
+11:11:53 filter 84858 added: weight 12 action 0x1002 permit the adapter [connect6]
+11:11:53 filter 84859 added: weight 12 action 0x1002 permit the adapter [accept6]
+11:11:53 filter 84860 added: weight 11 action 0x1001 block port 53 [connect4]
+11:11:53 filter 84861 added: weight 11 action 0x1001 block port 53 [accept4]
+11:11:53 filter 84862 added: weight 11 action 0x1001 block port 53 [connect6]
+11:11:53 filter 84863 added: weight 11 action 0x1001 block port 53 [accept6]
+11:11:53 filter 84864 added: weight 10 action 0x1002 permit DHCPv4 [connect4]
+11:11:53 filter 84865 added: weight 10 action 0x1002 permit DHCPv4 [accept4]
+11:11:53 filter 84866 added: weight 10 action 0x1002 permit DHCPv6 [connect6]
+11:11:53 filter 84867 added: weight 10 action 0x1002 permit DHCPv6 [accept6]
+11:11:53 filter 84868 added: weight 10 action 0x1002 permit LAN v4 [connect4]
+11:11:53 filter 84869 added: weight 10 action 0x1002 permit LAN v4 [accept4]
+11:11:53 filter 84870 added: weight 10 action 0x1002 permit LAN v6 [connect6]
+11:11:53 filter 84871 added: weight 10 action 0x1002 permit LAN v6 [accept6]
+11:11:53 filter 84872 added: weight 0 action 0x1001 block everything else [connect4]
+11:11:53 filter 84873 added: weight 0 action 0x1001 block everything else [accept4]
+11:11:53 filter 84874 added: weight 0 action 0x1001 block everything else [connect6]
+11:11:53 filter 84875 added: weight 0 action 0x1001 block everything else [accept6]
+11:11:53 $ netsh interface ipv4 add route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:11:53 $ netsh interface ipv4 add route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:11:53 $ netsh interface ipv4 set dnsservers name=19 source=static address=192.0.2.2 register=none validate=no -> 0 
+11:11:53 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:11:53 control: {'cmd': 'ping'}
+11:11:57 control: {'cmd': 'stall'}
+11:12:00 packet loop stalled for 2 s, exiting
+11:12:00 loop ProactorEventLoop, python C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe, prefix C:\hostedtoolcache\windows\Python\3.12.10\x64, venv False
+11:12:00 service SID S-1-5-80-1362487324-1321961167-2972787-1472601393-2375196068
+11:12:00 $ sc showsid ProxyWall -> 0 NAME: ProxyWall
+SERVICE SID: S-1-5-80-1362487324-1321961167-2972787-1472601393-2375196068
+STATUS: Active
+11:12:00 physical interface {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}
+11:12:00 wintun[0] Using existing driver 0.14
+11:12:00 wintun[0] Creating adapter
+11:12:00 wintun adapter created, driver version 0x0000000E
+11:12:00 adapter LUID 0x0035008000000000 interface index 19
+11:12:00 packets: {'not-ipv4-or-fragment': 0, 'other-source': 0, 'other-protocol': 0, 'no-flow': 0, 'rejected-udp': 0, 'out': 0, 'back': 0, 'ports-exhausted': 0}, flows 0
+11:12:00 $ netsh interface ipv4 set interface interface=19 metric=1 dadtransmits=0 routerdiscovery=disabled -> 0 Ok.
+11:12:00 $ netsh interface ipv4 set address name=19 source=static address=192.0.2.1 mask=255.255.255.0 -> 0 
+11:12:00 $ netsh interface ipv4 set subinterface interface=19 mtu=1500 store=active -> 0 Ok.
+11:12:00 running
+11:12:00 control: {'cmd': 'ping'}
+11:12:00 control: {'cmd': 'down'}
+11:12:00 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:00 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:00 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:12:00 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:00 control: {'cmd': 'down'}
+11:12:01 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:01 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:01 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:12:01 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:01 control: {'filters': True, 'routes': True, 'cmd': 'up'}
+11:12:01 filter 86094 added: weight 15 action 0x1002 permit service SID and path [connect4]
+11:12:01 filter 86095 added: weight 15 action 0x1002 permit service SID and path [accept4]
+11:12:01 filter 86096 added: weight 15 action 0x1002 permit service SID and path [connect6]
+11:12:01 filter 86097 added: weight 15 action 0x1002 permit service SID and path [accept6]
+11:12:01 filter 86098 added: weight 14 action 0x1001 block guarded ports on loopback [connect4]
+11:12:01 filter 86099 added: weight 14 action 0x1001 block guarded ports on loopback [connect6]
+11:12:01 filter 86100 added: weight 14 action 0x1001 block guarded ports on the adapter address [connect4]
+11:12:01 filter 86101 added: weight 13 action 0x1002 permit loopback [connect4]
+11:12:01 filter 86102 added: weight 13 action 0x1002 permit loopback [accept4]
+11:12:01 filter 86103 added: weight 13 action 0x1002 permit loopback [connect6]
+11:12:01 filter 86104 added: weight 13 action 0x1002 permit loopback [accept6]
+11:12:01 filter 86105 added: weight 12 action 0x1002 permit the adapter [connect4]
+11:12:01 filter 86106 added: weight 12 action 0x1002 permit the adapter [accept4]
+11:12:01 filter 86107 added: weight 12 action 0x1002 permit the adapter [connect6]
+11:12:01 filter 86108 added: weight 12 action 0x1002 permit the adapter [accept6]
+11:12:01 filter 86109 added: weight 11 action 0x1001 block port 53 [connect4]
+11:12:01 filter 86110 added: weight 11 action 0x1001 block port 53 [accept4]
+11:12:01 filter 86111 added: weight 11 action 0x1001 block port 53 [connect6]
+11:12:01 filter 86112 added: weight 11 action 0x1001 block port 53 [accept6]
+11:12:01 filter 86113 added: weight 10 action 0x1002 permit DHCPv4 [connect4]
+11:12:01 filter 86114 added: weight 10 action 0x1002 permit DHCPv4 [accept4]
+11:12:01 filter 86115 added: weight 10 action 0x1002 permit DHCPv6 [connect6]
+11:12:01 filter 86116 added: weight 10 action 0x1002 permit DHCPv6 [accept6]
+11:12:01 filter 86117 added: weight 10 action 0x1002 permit LAN v4 [connect4]
+11:12:01 filter 86118 added: weight 10 action 0x1002 permit LAN v4 [accept4]
+11:12:01 filter 86119 added: weight 10 action 0x1002 permit LAN v6 [connect6]
+11:12:01 filter 86120 added: weight 10 action 0x1002 permit LAN v6 [accept6]
+11:12:01 filter 86121 added: weight 0 action 0x1001 block everything else [connect4]
+11:12:01 filter 86122 added: weight 0 action 0x1001 block everything else [accept4]
+11:12:01 filter 86123 added: weight 0 action 0x1001 block everything else [connect6]
+11:12:01 filter 86124 added: weight 0 action 0x1001 block everything else [accept6]
+11:12:01 $ netsh interface ipv4 add route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:12:01 $ netsh interface ipv4 add route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:12:01 $ netsh interface ipv4 set dnsservers name=19 source=static address=192.0.2.2 register=none validate=no -> 0 
+11:12:01 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:01 control: {'cmd': 'ping'}
+11:12:05 loop ProactorEventLoop, python C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe, prefix C:\hostedtoolcache\windows\Python\3.12.10\x64, venv False
+11:12:05 service SID S-1-5-80-1362487324-1321961167-2972787-1472601393-2375196068
+11:12:05 $ sc showsid ProxyWall -> 0 NAME: ProxyWall
+SERVICE SID: S-1-5-80-1362487324-1321961167-2972787-1472601393-2375196068
+STATUS: Active
+11:12:05 physical interface {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}
+11:12:06 wintun[0] Using existing driver 0.14
+11:12:06 wintun[0] Creating adapter
+11:12:06 wintun adapter created, driver version 0x0000000E
+11:12:06 adapter LUID 0x0035008000000000 interface index 19
+11:12:06 packets: {'not-ipv4-or-fragment': 0, 'other-source': 0, 'other-protocol': 0, 'no-flow': 0, 'rejected-udp': 0, 'out': 0, 'back': 0, 'ports-exhausted': 0}, flows 0
+11:12:06 $ netsh interface ipv4 set interface interface=19 metric=1 dadtransmits=0 routerdiscovery=disabled -> 0 Ok.
+11:12:06 $ netsh interface ipv4 set address name=19 source=static address=192.0.2.1 mask=255.255.255.0 -> 0 
+11:12:06 $ netsh interface ipv4 set subinterface interface=19 mtu=1500 store=active -> 0 Ok.
+11:12:06 running
+11:12:06 control: {'cmd': 'ping'}
+11:12:06 control: {'cmd': 'down'}
+11:12:06 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:06 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:06 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:12:06 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:07 control: {'cmd': 'down'}
+11:12:07 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:07 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:07 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:12:07 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:08 control: {'filters': True, 'routes': True, 'cmd': 'up'}
+11:12:08 filter 87407 added: weight 15 action 0x1002 permit service SID and path [connect4]
+11:12:08 filter 87408 added: weight 15 action 0x1002 permit service SID and path [accept4]
+11:12:08 filter 87409 added: weight 15 action 0x1002 permit service SID and path [connect6]
+11:12:08 filter 87410 added: weight 15 action 0x1002 permit service SID and path [accept6]
+11:12:08 filter 87411 added: weight 14 action 0x1001 block guarded ports on loopback [connect4]
+11:12:08 filter 87412 added: weight 14 action 0x1001 block guarded ports on loopback [connect6]
+11:12:08 filter 87413 added: weight 14 action 0x1001 block guarded ports on the adapter address [connect4]
+11:12:08 filter 87414 added: weight 13 action 0x1002 permit loopback [connect4]
+11:12:08 filter 87415 added: weight 13 action 0x1002 permit loopback [accept4]
+11:12:08 filter 87416 added: weight 13 action 0x1002 permit loopback [connect6]
+11:12:08 filter 87417 added: weight 13 action 0x1002 permit loopback [accept6]
+11:12:08 filter 87418 added: weight 12 action 0x1002 permit the adapter [connect4]
+11:12:08 filter 87419 added: weight 12 action 0x1002 permit the adapter [accept4]
+11:12:08 filter 87420 added: weight 12 action 0x1002 permit the adapter [connect6]
+11:12:08 filter 87421 added: weight 12 action 0x1002 permit the adapter [accept6]
+11:12:08 filter 87422 added: weight 11 action 0x1001 block port 53 [connect4]
+11:12:08 filter 87423 added: weight 11 action 0x1001 block port 53 [accept4]
+11:12:08 filter 87424 added: weight 11 action 0x1001 block port 53 [connect6]
+11:12:08 filter 87425 added: weight 11 action 0x1001 block port 53 [accept6]
+11:12:08 filter 87426 added: weight 10 action 0x1002 permit DHCPv4 [connect4]
+11:12:08 filter 87427 added: weight 10 action 0x1002 permit DHCPv4 [accept4]
+11:12:08 filter 87428 added: weight 10 action 0x1002 permit DHCPv6 [connect6]
+11:12:08 filter 87429 added: weight 10 action 0x1002 permit DHCPv6 [accept6]
+11:12:08 filter 87430 added: weight 10 action 0x1002 permit LAN v4 [connect4]
+11:12:08 filter 87431 added: weight 10 action 0x1002 permit LAN v4 [accept4]
+11:12:08 filter 87432 added: weight 10 action 0x1002 permit LAN v6 [connect6]
+11:12:08 filter 87433 added: weight 10 action 0x1002 permit LAN v6 [accept6]
+11:12:08 filter 87434 added: weight 0 action 0x1001 block everything else [connect4]
+11:12:08 filter 87435 added: weight 0 action 0x1001 block everything else [accept4]
+11:12:08 filter 87436 added: weight 0 action 0x1001 block everything else [connect6]
+11:12:08 filter 87437 added: weight 0 action 0x1001 block everything else [accept6]
+11:12:08 $ netsh interface ipv4 add route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:12:08 $ netsh interface ipv4 add route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:12:08 $ netsh interface ipv4 set dnsservers name=19 source=static address=192.0.2.2 register=none validate=no -> 0 
+11:12:08 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:08 control: {'cmd': 'ping'}
+11:12:08 loop ProactorEventLoop, python C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe, prefix C:\hostedtoolcache\windows\Python\3.12.10\x64, venv False
+11:12:08 service SID S-1-5-80-1362487324-1321961167-2972787-1472601393-2375196068
+11:12:09 $ sc showsid ProxyWall -> 0 NAME: ProxyWall
+SERVICE SID: S-1-5-80-1362487324-1321961167-2972787-1472601393-2375196068
+STATUS: Active
+11:12:09 physical interface {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}
+11:12:09 wintun[0] Using existing driver 0.14
+11:12:09 wintun[0] Creating adapter
+11:12:09 wintun adapter created, driver version 0x0000000E
+11:12:09 adapter LUID 0x0035008000000000 interface index 19
+11:12:09 packets: {'not-ipv4-or-fragment': 0, 'other-source': 0, 'other-protocol': 0, 'no-flow': 0, 'rejected-udp': 0, 'out': 0, 'back': 0, 'ports-exhausted': 0}, flows 0
+11:12:09 $ netsh interface ipv4 set interface interface=19 metric=1 dadtransmits=0 routerdiscovery=disabled -> 0 Ok.
+11:12:09 $ netsh interface ipv4 set address name=19 source=static address=192.0.2.1 mask=255.255.255.0 -> 0 
+11:12:09 $ netsh interface ipv4 set subinterface interface=19 mtu=1500 store=active -> 0 Ok.
+11:12:09 running
+11:12:09 control: {'cmd': 'ping'}
+11:12:09 control: {'cmd': 'down'}
+11:12:09 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:09 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:09 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:12:09 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:09 control: {'cmd': 'down'}
+11:12:09 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:09 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:10 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:12:10 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:10 control: {'filters': True, 'routes': True, 'cmd': 'up'}
+11:12:10 filter 88592 added: weight 15 action 0x1002 permit service SID and path [connect4]
+11:12:10 filter 88593 added: weight 15 action 0x1002 permit service SID and path [accept4]
+11:12:10 filter 88594 added: weight 15 action 0x1002 permit service SID and path [connect6]
+11:12:10 filter 88595 added: weight 15 action 0x1002 permit service SID and path [accept6]
+11:12:10 filter 88596 added: weight 14 action 0x1001 block guarded ports on loopback [connect4]
+11:12:10 filter 88597 added: weight 14 action 0x1001 block guarded ports on loopback [connect6]
+11:12:10 filter 88598 added: weight 14 action 0x1001 block guarded ports on the adapter address [connect4]
+11:12:10 filter 88599 added: weight 13 action 0x1002 permit loopback [connect4]
+11:12:10 filter 88600 added: weight 13 action 0x1002 permit loopback [accept4]
+11:12:10 filter 88601 added: weight 13 action 0x1002 permit loopback [connect6]
+11:12:10 filter 88602 added: weight 13 action 0x1002 permit loopback [accept6]
+11:12:10 filter 88603 added: weight 12 action 0x1002 permit the adapter [connect4]
+11:12:10 filter 88604 added: weight 12 action 0x1002 permit the adapter [accept4]
+11:12:10 filter 88605 added: weight 12 action 0x1002 permit the adapter [connect6]
+11:12:10 filter 88606 added: weight 12 action 0x1002 permit the adapter [accept6]
+11:12:10 filter 88607 added: weight 11 action 0x1001 block port 53 [connect4]
+11:12:10 filter 88608 added: weight 11 action 0x1001 block port 53 [accept4]
+11:12:10 filter 88609 added: weight 11 action 0x1001 block port 53 [connect6]
+11:12:10 filter 88610 added: weight 11 action 0x1001 block port 53 [accept6]
+11:12:10 filter 88611 added: weight 10 action 0x1002 permit DHCPv4 [connect4]
+11:12:10 filter 88612 added: weight 10 action 0x1002 permit DHCPv4 [accept4]
+11:12:10 filter 88613 added: weight 10 action 0x1002 permit DHCPv6 [connect6]
+11:12:10 filter 88614 added: weight 10 action 0x1002 permit DHCPv6 [accept6]
+11:12:10 filter 88615 added: weight 10 action 0x1002 permit LAN v4 [connect4]
+11:12:10 filter 88616 added: weight 10 action 0x1002 permit LAN v4 [accept4]
+11:12:10 filter 88617 added: weight 10 action 0x1002 permit LAN v6 [connect6]
+11:12:10 filter 88618 added: weight 10 action 0x1002 permit LAN v6 [accept6]
+11:12:10 filter 88619 added: weight 0 action 0x1001 block everything else [connect4]
+11:12:10 filter 88620 added: weight 0 action 0x1001 block everything else [accept4]
+11:12:10 filter 88621 added: weight 0 action 0x1001 block everything else [connect6]
+11:12:10 filter 88622 added: weight 0 action 0x1001 block everything else [accept6]
+11:12:10 $ netsh interface ipv4 add route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:12:10 $ netsh interface ipv4 add route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:12:10 $ netsh interface ipv4 set dnsservers name=19 source=static address=192.0.2.2 register=none validate=no -> 0 
+11:12:10 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:10 control: {'cmd': 'ping'}
+11:12:10 control: {'cmd': 'ping'}
+11:12:10 loop ProactorEventLoop, python C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe, prefix C:\hostedtoolcache\windows\Python\3.12.10\x64, venv False
+11:12:10 service SID S-1-5-80-1362487324-1321961167-2972787-1472601393-2375196068
+11:12:10 $ sc showsid ProxyWall -> 0 NAME: ProxyWall
+SERVICE SID: S-1-5-80-1362487324-1321961167-2972787-1472601393-2375196068
+STATUS: Active
+11:12:10 physical interface {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}
+11:12:10 wintun[0] Using existing driver 0.14
+11:12:10 wintun[0] Creating adapter
+11:12:10 wintun adapter created, driver version 0x0000000E
+11:12:10 adapter LUID 0x0035008000000000 interface index 19
+11:12:10 packets: {'not-ipv4-or-fragment': 0, 'other-source': 0, 'other-protocol': 0, 'no-flow': 0, 'rejected-udp': 0, 'out': 0, 'back': 0, 'ports-exhausted': 0}, flows 0
+11:12:10 $ netsh interface ipv4 set interface interface=19 metric=1 dadtransmits=0 routerdiscovery=disabled -> 0 Ok.
+11:12:10 $ netsh interface ipv4 set address name=19 source=static address=192.0.2.1 mask=255.255.255.0 -> 0 
+11:12:11 $ netsh interface ipv4 set subinterface interface=19 mtu=1500 store=active -> 0 Ok.
+11:12:11 running
+11:12:11 control: {'cmd': 'ping'}
+11:12:11 control: {'cmd': 'ping'}
+11:12:11 control: {'filters': False, 'routes': True, 'cmd': 'up'}
+11:12:11 $ netsh interface ipv4 add route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:12:11 $ netsh interface ipv4 add route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:12:11 $ netsh interface ipv4 set dnsservers name=19 source=static address=192.0.2.2 register=none validate=no -> 0 
+11:12:11 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:13 control: {'sport': 65416, 'cmd': 'seen'}
+11:12:14 control: {'sport': 65422, 'cmd': 'seen'}
+11:12:14 control: {'sport': 65424, 'cmd': 'seen'}
+11:12:14 control: {'cmd': 'down'}
+11:12:15 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 0 Ok.
+11:12:15 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 0 Ok.
+11:12:15 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:12:15 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:15 stopping
+11:12:15 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:15 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:15 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:12:15 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:18 loop ProactorEventLoop, python C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe, prefix C:\hostedtoolcache\windows\Python\3.12.10\x64, venv False
+11:12:18 service SID S-1-5-80-1362487324-1321961167-2972787-1472601393-2375196068
+11:12:18 $ sc showsid ProxyWall -> 0 NAME: ProxyWall
+SERVICE SID: S-1-5-80-1362487324-1321961167-2972787-1472601393-2375196068
+STATUS: Active
+11:12:18 physical interface {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}
+11:12:18 wintun[0] Using existing driver 0.14
+11:12:18 wintun[0] Creating adapter
+11:12:18 wintun adapter created, driver version 0x0000000E
+11:12:18 adapter LUID 0x0035008000000000 interface index 19
+11:12:18 packets: {'not-ipv4-or-fragment': 0, 'other-source': 0, 'other-protocol': 0, 'no-flow': 0, 'rejected-udp': 0, 'out': 0, 'back': 0, 'ports-exhausted': 0}, flows 0
+11:12:18 $ netsh interface ipv4 set interface interface=19 metric=1 dadtransmits=0 routerdiscovery=disabled -> 0 Ok.
+11:12:18 $ netsh interface ipv4 set address name=19 source=static address=192.0.2.1 mask=255.255.255.0 -> 0 
+11:12:18 $ netsh interface ipv4 set subinterface interface=19 mtu=1500 store=active -> 0 Ok.
+11:12:18 running
+11:12:19 control: {'cmd': 'ping'}
+11:12:19 control: {'cmd': 'down'}
+11:12:19 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:19 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:19 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:12:19 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:19 control: {'cmd': 'down'}
+11:12:19 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:19 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:20 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:12:20 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:20 control: {'filters': True, 'routes': True, 'cmd': 'up'}
+11:12:20 filter 89979 added: weight 15 action 0x1002 permit service SID and path [connect4]
+11:12:20 filter 89980 added: weight 15 action 0x1002 permit service SID and path [accept4]
+11:12:20 filter 89981 added: weight 15 action 0x1002 permit service SID and path [connect6]
+11:12:20 filter 89982 added: weight 15 action 0x1002 permit service SID and path [accept6]
+11:12:20 filter 89983 added: weight 14 action 0x1001 block guarded ports on loopback [connect4]
+11:12:20 filter 89984 added: weight 14 action 0x1001 block guarded ports on loopback [connect6]
+11:12:20 filter 89985 added: weight 14 action 0x1001 block guarded ports on the adapter address [connect4]
+11:12:20 filter 89986 added: weight 13 action 0x1002 permit loopback [connect4]
+11:12:20 filter 89987 added: weight 13 action 0x1002 permit loopback [accept4]
+11:12:20 filter 89988 added: weight 13 action 0x1002 permit loopback [connect6]
+11:12:20 filter 89989 added: weight 13 action 0x1002 permit loopback [accept6]
+11:12:20 filter 89990 added: weight 12 action 0x1002 permit the adapter [connect4]
+11:12:20 filter 89991 added: weight 12 action 0x1002 permit the adapter [accept4]
+11:12:20 filter 89992 added: weight 12 action 0x1002 permit the adapter [connect6]
+11:12:20 filter 89993 added: weight 12 action 0x1002 permit the adapter [accept6]
+11:12:20 filter 89994 added: weight 11 action 0x1001 block port 53 [connect4]
+11:12:20 filter 89995 added: weight 11 action 0x1001 block port 53 [accept4]
+11:12:20 filter 89996 added: weight 11 action 0x1001 block port 53 [connect6]
+11:12:20 filter 89997 added: weight 11 action 0x1001 block port 53 [accept6]
+11:12:20 filter 89998 added: weight 10 action 0x1002 permit DHCPv4 [connect4]
+11:12:20 filter 89999 added: weight 10 action 0x1002 permit DHCPv4 [accept4]
+11:12:20 filter 90000 added: weight 10 action 0x1002 permit DHCPv6 [connect6]
+11:12:20 filter 90001 added: weight 10 action 0x1002 permit DHCPv6 [accept6]
+11:12:20 filter 90002 added: weight 10 action 0x1002 permit LAN v4 [connect4]
+11:12:20 filter 90003 added: weight 10 action 0x1002 permit LAN v4 [accept4]
+11:12:20 filter 90004 added: weight 10 action 0x1002 permit LAN v6 [connect6]
+11:12:20 filter 90005 added: weight 10 action 0x1002 permit LAN v6 [accept6]
+11:12:20 filter 90006 added: weight 0 action 0x1001 block everything else [connect4]
+11:12:20 filter 90007 added: weight 0 action 0x1001 block everything else [accept4]
+11:12:20 filter 90008 added: weight 0 action 0x1001 block everything else [connect6]
+11:12:20 filter 90009 added: weight 0 action 0x1001 block everything else [accept6]
+11:12:20 $ netsh interface ipv4 add route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:12:20 $ netsh interface ipv4 add route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:12:20 $ netsh interface ipv4 set dnsservers name=19 source=static address=192.0.2.2 register=none validate=no -> 0 
+11:12:20 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:20 control: {'cmd': 'ping'}
+11:12:20 control: {'value': 1500, 'cmd': 'mtu'}
+11:12:20 $ netsh interface ipv4 set subinterface interface=19 mtu=1500 store=active -> 0 Ok.
+11:12:27 control: {'cmd': 'status'}
+11:12:27 control: {'value': 9000, 'cmd': 'mtu'}
+11:12:28 $ netsh interface ipv4 set subinterface interface=19 mtu=9000 store=active -> 0 Ok.
+11:12:34 control: {'cmd': 'status'}
+11:12:34 control: {'value': 65535, 'cmd': 'mtu'}
+11:12:34 $ netsh interface ipv4 set subinterface interface=19 mtu=65535 store=active -> 0 Ok.
+11:12:40 control: {'cmd': 'status'}
+11:12:40 control: {'value': 1500, 'cmd': 'mtu'}
+11:12:40 $ netsh interface ipv4 set subinterface interface=19 mtu=1500 store=active -> 0 Ok.
+11:12:40 stopping
+11:12:40 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 0 Ok.
+11:12:40 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 0 Ok.
+11:12:40 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:12:40 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:43 loop ProactorEventLoop, python C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe, prefix C:\hostedtoolcache\windows\Python\3.12.10\x64, venv False
+11:12:43 service SID S-1-5-80-1362487324-1321961167-2972787-1472601393-2375196068
+11:12:43 $ sc showsid ProxyWall -> 0 NAME: ProxyWall
+SERVICE SID: S-1-5-80-1362487324-1321961167-2972787-1472601393-2375196068
+STATUS: Active
+11:12:43 physical interface {'index': 14, 'name': 'Ethernet 3', 'addresses': ['10.1.0.100'], 'dns': ['168.63.129.16']}
+11:12:43 wintun[0] Using existing driver 0.14
+11:12:43 wintun[0] Creating adapter
+11:12:43 wintun adapter created, driver version 0x0000000E
+11:12:43 adapter LUID 0x0035008000000000 interface index 19
+11:12:43 packets: {'not-ipv4-or-fragment': 0, 'other-source': 0, 'other-protocol': 0, 'no-flow': 0, 'rejected-udp': 0, 'out': 0, 'back': 0, 'ports-exhausted': 0}, flows 0
+11:12:43 $ netsh interface ipv4 set interface interface=19 metric=1 dadtransmits=0 routerdiscovery=disabled -> 0 Ok.
+11:12:43 $ netsh interface ipv4 set address name=19 source=static address=192.0.2.1 mask=255.255.255.0 -> 0 
+11:12:43 $ netsh interface ipv4 set subinterface interface=19 mtu=1500 store=active -> 0 Ok.
+11:12:43 running
+11:12:43 control: {'cmd': 'ping'}
+11:12:43 control: {'cmd': 'down'}
+11:12:43 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:44 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:44 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:12:44 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:44 control: {'cmd': 'down'}
+11:12:44 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:44 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:44 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:12:44 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:48 control: {'cmd': 'down'}
+11:12:48 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:48 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:48 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:12:48 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:48 control: {'filters': True, 'routes': True, 'cmd': 'up'}
+11:12:48 filter 91550 added: weight 15 action 0x1002 permit service SID and path [connect4]
+11:12:48 filter 91551 added: weight 15 action 0x1002 permit service SID and path [accept4]
+11:12:48 filter 91552 added: weight 15 action 0x1002 permit service SID and path [connect6]
+11:12:48 filter 91553 added: weight 15 action 0x1002 permit service SID and path [accept6]
+11:12:48 filter 91554 added: weight 14 action 0x1001 block guarded ports on loopback [connect4]
+11:12:48 filter 91555 added: weight 14 action 0x1001 block guarded ports on loopback [connect6]
+11:12:48 filter 91556 added: weight 14 action 0x1001 block guarded ports on the adapter address [connect4]
+11:12:48 filter 91557 added: weight 13 action 0x1002 permit loopback [connect4]
+11:12:48 filter 91558 added: weight 13 action 0x1002 permit loopback [accept4]
+11:12:48 filter 91559 added: weight 13 action 0x1002 permit loopback [connect6]
+11:12:48 filter 91560 added: weight 13 action 0x1002 permit loopback [accept6]
+11:12:48 filter 91561 added: weight 12 action 0x1002 permit the adapter [connect4]
+11:12:48 filter 91562 added: weight 12 action 0x1002 permit the adapter [accept4]
+11:12:48 filter 91563 added: weight 12 action 0x1002 permit the adapter [connect6]
+11:12:48 filter 91564 added: weight 12 action 0x1002 permit the adapter [accept6]
+11:12:48 filter 91565 added: weight 11 action 0x1001 block port 53 [connect4]
+11:12:48 filter 91566 added: weight 11 action 0x1001 block port 53 [accept4]
+11:12:48 filter 91567 added: weight 11 action 0x1001 block port 53 [connect6]
+11:12:48 filter 91568 added: weight 11 action 0x1001 block port 53 [accept6]
+11:12:48 filter 91569 added: weight 10 action 0x1002 permit DHCPv4 [connect4]
+11:12:48 filter 91570 added: weight 10 action 0x1002 permit DHCPv4 [accept4]
+11:12:48 filter 91571 added: weight 10 action 0x1002 permit DHCPv6 [connect6]
+11:12:48 filter 91572 added: weight 10 action 0x1002 permit DHCPv6 [accept6]
+11:12:48 filter 91573 added: weight 10 action 0x1002 permit LAN v4 [connect4]
+11:12:48 filter 91574 added: weight 10 action 0x1002 permit LAN v4 [accept4]
+11:12:48 filter 91575 added: weight 10 action 0x1002 permit LAN v6 [connect6]
+11:12:48 filter 91576 added: weight 10 action 0x1002 permit LAN v6 [accept6]
+11:12:48 filter 91577 added: weight 0 action 0x1001 block everything else [connect4]
+11:12:48 filter 91578 added: weight 0 action 0x1001 block everything else [accept4]
+11:12:48 filter 91579 added: weight 0 action 0x1001 block everything else [connect6]
+11:12:48 filter 91580 added: weight 0 action 0x1001 block everything else [accept6]
+11:12:49 $ netsh interface ipv4 add route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:12:49 $ netsh interface ipv4 add route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 metric=1 store=active -> 0 Ok.
+11:12:49 $ netsh interface ipv4 set dnsservers name=19 source=static address=192.0.2.2 register=none validate=no -> 0 
+11:12:49 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:49 control: {'cmd': 'ping'}
+11:12:50 control: {'cmd': 'status'}
+11:12:50 control: {'cmd': 'down'}
+11:12:50 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 0 Ok.
+11:12:51 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 0 Ok.
+11:12:51 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:12:51 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+11:12:51 stopping
+11:12:51 $ netsh interface ipv4 delete route prefix=0.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:51 $ netsh interface ipv4 delete route prefix=128.0.0.0/1 interface=19 nexthop=192.0.2.2 -> 1 Element not found.
+11:12:51 $ netsh interface ipv4 set dnsservers name=19 source=static address=none validate=no -> 0 
+11:12:51 $ ipconfig /flushdns -> 0 Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+
+===== cleanup.log =====
+11:12:08 cleanup: remove our filters: 31
+11:12:08 cleanup: 0 filters left
+11:12:52 cleanup: remove our filters: 0
+11:12:52 cleanup: service: no service
+11:12:53 $ netsh advfirewall firewall delete rule name=ProxyWallPoC -> 1 No rules match the specified criteria.
+11:12:53 cleanup: firewall rule: 1
+11:12:53 cleanup: remove filters again: 0
+11:12:53 cleanup: 0 filters left
+
+===== watchdog.log =====

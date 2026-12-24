@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>ProxyWall: system-wide proxy client for Linux with a kill switch</title>
+<meta name="description" content="ProxyWall sends all Linux traffic through a SOCKS5, HTTP, SSH, VLESS, VMess, Trojan or Shadowsocks server, with a kill switch and DNS leak protection.">
+<link rel="canonical" href="https://arefmousakhani.github.io/proxywall/">
+<link rel="alternate" hreflang="en" href="https://arefmousakhani.github.io/proxywall/">
+<link rel="alternate" hreflang="fa" href="https://arefmousakhani.github.io/proxywall/fa/">
+<link rel="alternate" hreflang="x-default" href="https://arefmousakhani.github.io/proxywall/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProxyWall">
+<meta property="og:title" content="ProxyWall: system-wide proxy client for Linux with a kill switch">
+<meta property="og:description" content="ProxyWall sends all Linux traffic through a SOCKS5, HTTP, SSH, VLESS, VMess, Trojan or Shadowsocks server, with a kill switch and DNS leak protection.">
+<meta property="og:url" content="https://arefmousakhani.github.io/proxywall/">
+<meta property="og:image" content="https://arefmousakhani.github.io/proxywall/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fa_IR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ProxyWall: system-wide proxy client for Linux with a kill switch">
+<meta name="twitter:description" content="ProxyWall sends all Linux traffic through a SOCKS5, HTTP, SSH, VLESS, VMess, Trojan or Shadowsocks server, with a kill switch and DNS leak protection.">
+<meta name="twitter:image" content="https://arefmousakhani.github.io/proxywall/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ProxyWall",
+  "description": "ProxyWall sends all Linux traffic through a SOCKS5, HTTP, SSH, VLESS, VMess, Trojan or Shadowsocks server, with a kill switch and DNS leak protection.",
+  "inLanguage": "en",
+  "operatingSystem": "Linux",
+  "applicationCategory": "NetworkApplication",
+  "softwareVersion": "1.5.0",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "license": "https://github.com/ArefMousakhani/proxywall/blob/main/LICENSE",
+  "downloadUrl": "https://github.com/ArefMousakhani/proxywall/releases/latest",
+  "screenshot": "https://arefmousakhani.github.io/proxywall/img/connected.png",
+  "url": "https://arefmousakhani.github.io/proxywall/",
+  "sameAs": [
+    "https://github.com/ArefMousakhani/proxywall"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I use a SOCKS5 proxy for the whole system on Linux?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Install ProxyWall, enter the proxy address and press connect. Every program is captured by the firewall; nothing has to be configured per application."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work with VLESS, VMess, Trojan, Shadowsocks or SSH servers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, directly: paste the share link, or fill in the SSH form. See Other protocols."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work with another client such as sing-box, NekoRay or ssh -D?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Anything that offers a SOCKS5 or HTTP proxy port works. If that client runs on the same computer, add its remote server's IP address to the bypass list (see Limitations)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is ProxyWall a VPN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It does not encrypt anything by itself and it carries TCP and DNS, not all IP traffic. It gives a proxy the two things people usually want from a VPN client: system-wide capture and a kill switch."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when the proxy goes down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Connections fail immediately and stay blocked until the proxy answers again. Traffic is never sent directly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I make sure I never appear with an IP address from a certain country?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes: add it under Blocked countries. Traffic is held until the exit country is known and blocked while it is on your list. Read Blocked countries for the exact guarantee."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can some sites skip the proxy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes: add domains (*.ir), addresses or networks to the bypass list."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on GNOME, KDE, Wayland?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The service and the command line work everywhere. The window is GTK 3 and runs on any desktop; the tray icon needs XApp (Cinnamon, MATE, Xfce) or AppIndicator support."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="wrap top">
+<a class="brand" href="./"><img src="favicon.svg" width="36" height="36" alt="ProxyWall icon"><span>ProxyWall</span></a>
+<nav aria-label="Language and source">
+<span aria-current="page">English</span> | <a href="fa/" lang="fa" hreflang="fa">فارسی</a>
+<a href="https://github.com/ArefMousakhani/proxywall">Source on GitHub</a>
+</nav>
+</header>
+<main class="wrap">
+<section class="hero">
+<h1>System-wide proxy client for Linux with a kill switch</h1>
+<p class="lead">Send all traffic of your Linux desktop through a SOCKS5 or HTTP proxy, an SSH server, or a VLESS / VMess / Trojan / Shadowsocks server, and never go online without it.</p>
+<p class="actions">
+<a class="button primary" href="https://github.com/ArefMousakhani/proxywall/releases/latest">Download for Debian, Ubuntu, Linux Mint (.deb)</a>
+<a class="button" href="https://github.com/ArefMousakhani/proxywall/blob/main/README.md">Read the guide</a>
+</p>
+<p class="small">Version 1.5.0 · MIT licence · free</p>
+<img src="img/connected.png" width="920" height="720" alt="ProxyWall connected: status, map of the exit location, the list of saved servers with ping and internet test results, and the open connections by site with an Exclude button">
+</section>
+
+<section>
+<h2>The problem it solves</h2>
+<p>You have a proxy, not a VPN, and you want the <em>whole computer</em> to use it:</p>
+<ul>
+<li>The desktop's "network proxy" setting is ignored by many programs (terminals, package managers, games, Electron apps, anything written in Go).</li>
+<li>Setting <code>http_proxy</code> or using <code>proxychains</code> works one command at a time and misses everything else.</li>
+<li>When the proxy drops, applications silently reconnect <strong>directly</strong>, exposing your real IP address.</li>
+<li>DNS lookups still go to your local resolver, so the names you visit leak, and on networks with tampered DNS you get wrong answers.</li>
+<li>Some sites (local or domestic ones) should <strong>not</strong> go through the proxy at all.</li>
+</ul>
+<p>ProxyWall fixes all five with one switch.</p>
+<h3>An alternative to proxychains, redsocks and tun2socks</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Comparison table">
+<table>
+<thead><tr><td></td><th scope="col">System-wide</th><th scope="col">Kill switch</th><th scope="col">DNS through the proxy</th><th scope="col">Bypass list by domain</th><th scope="col">Desktop app</th></tr></thead>
+<tbody>
+<tr><th scope="row">Desktop proxy settings</th><td>partly</td><td>no</td><td>depends on the app</td><td>yes</td><td>yes</td></tr>
+<tr><th scope="row"><code>proxychains</code></th><td>per command</td><td>no</td><td>yes</td><td>addresses only</td><td>no</td></tr>
+<tr><th scope="row"><code>redsocks</code> + hand-written iptables</th><td>yes</td><td>manual</td><td>manual</td><td>no</td><td>no</td></tr>
+<tr><th scope="row"><code>tun2socks</code> + manual routing</th><td>yes</td><td>manual</td><td>manual</td><td>no</td><td>no</td></tr>
+<tr><th scope="row"><strong>ProxyWall</strong></th><td><strong>yes</strong></td><td><strong>yes, fail-closed</strong></td><td><strong>yes</strong></td><td><strong>yes</strong></td><td><strong>yes</strong></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>Features</h2>
+<div class="grid">
+<article><h3>Send all traffic through a SOCKS5 or HTTP proxy</h3><p>System-wide. No per-application proxy settings. Browsers, terminals, package managers, containers: everything that uses TCP goes through the proxy.</p></article>
+<article><h3>A kill switch for your proxy</h3><p>Fail-closed firewall. If the proxy dies, the Wi-Fi changes, or ProxyWall itself crashes, traffic is rejected. It is never rerouted directly.</p></article>
+<article><h3>Always-on mode</h3><p>With the <em>Firewall</em> switch on, the internet stays blocked while you are disconnected, including right after a reboot, before you log in.</p></article>
+<article><h3>No DNS leaks</h3><p>Applications never learn real addresses for proxied sites; host names are resolved by the proxy.</p></article>
+<article><h3>Exclusion list (split tunnelling)</h3><p>Domains (<code>*.ir</code>, <code>example.com</code>), single addresses and networks (<code>10.1.0.0/16</code>) that should bypass the proxy.</p></article>
+<article><h3>Open connections</h3><p>See which sites your programs are connected to at this moment, and exclude one with a click.</p></article>
+<article><h3>Light and dark</h3><p>The window follows your desktop's light or dark setting, or the look you pick in <em>Settings → Appearance</em>.</p></article>
+<article><h3>SOCKS5 and HTTP CONNECT</h3><p>SOCKS5 and HTTP CONNECT proxies, with optional username and password.</p></article>
+<article><h3>SSH tunnels</h3><p>SSH tunnels (password or private key), using the system's OpenSSH.</p></article>
+<article><h3>Use VLESS, VMess, Trojan, Shadowsocks or SSH servers on Linux</h3><p>VLESS, VMess, Trojan and Shadowsocks servers from a share link (<code>vless://</code>, <code>vmess://</code>, <code>trojan://</code>, <code>ss://</code>), including TLS, REALITY, XTLS-Vision, WebSocket, gRPC, HTTPUpgrade and XHTTP, through <a href="https://github.com/XTLS/Xray-core">Xray</a>.</p></article>
+<article><h3>Small and auditable</h3><p>Pure Python standard library plus <code>nftables</code>; no bundled binaries. The privileged service runs with a single capability inside a systemd sandbox.</p></article>
+<article><h3>Block exit countries</h3><p>Pick the countries your traffic must never come out in. Nothing is sent until the exit has been checked, and if the proxy starts coming out in one of them (or its country cannot be checked), everything is blocked at once.</p></article>
+<article><h3>See where you come out</h3><p>The window shows the country flag, city, a small world map, the coordinates of your public IP, and the local time there with its time zone; the tray icon turns into that country's flag while you are connected.</p></article>
+<article><h3>Many servers, one click</h3><p>Save as many servers as you like (paste a whole list of links at once), click the one to use, and switch while connected.</p></article>
+<article><h3>Test before you use</h3><p>For every saved server: ping to the server, and whether a small page (Google's by default) can be fetched through it, with the time it took. Nothing is connected or switched by a test.</p></article>
+<article><h3>Two latencies while connected</h3><p>To the server, and through it to the internet.</p></article>
+<article><h3>Desktop app, tray icon and CLI</h3></article>
+</div>
+</section>
+
+<section>
+<h2>Install</h2>
+<p>Requirements: a systemd-based distribution with Python ≥ 3.10, <code>nftables</code> and GTK 3. Developed and tested on Linux Mint 22 (Ubuntu 24.04 base). Debian 12 and Ubuntu 22.04 meet the same requirements but have not been tested yet.</p>
+<p><strong>From a release (Debian, Ubuntu, Linux Mint):</strong> download <code>proxywall_1.5.0_all.deb</code> from the <a href="https://github.com/ArefMousakhani/proxywall/releases/latest">latest release</a>, then</p>
+<pre dir="ltr" tabindex="0"><code>sudo apt install ./proxywall_1.5.0_all.deb</code></pre>
+<p><strong>From source:</strong></p>
+<pre dir="ltr" tabindex="0"><code>git clone https://github.com/ArefMousakhani/proxywall.git
+cd proxywall
+make deb
+sudo apt install ./dist/proxywall_1.5.0_all.deb</code></pre>
+</section>
+
+<section>
+<h2>Screenshots</h2>
+<div class="shots">
+<figure><img src="img/country-blocked.png" width="920" height="720" alt="ProxyWall blocking all traffic because the server comes out in a blocked country" loading="lazy"></figure>
+<figure><img src="img/server-link.png" width="920" height="720" alt="ProxyWall server form: SOCKS5, HTTP, SSH or a VLESS / VMess / Trojan / Shadowsocks share link" loading="lazy"></figure>
+<figure><img src="img/connected-light.png" width="920" height="720" alt="ProxyWall in its light look" loading="lazy"><figcaption>Light or dark: ProxyWall follows your desktop, or you choose in Settings.</figcaption></figure>
+<figure class="tray"><img src="img/tray.png" width="380" height="68" alt="ProxyWall tray icon: the flag of the country your traffic comes out in, with a green frame" loading="lazy"><figcaption>While connected, the tray icon is the flag of the country your traffic comes out in.</figcaption></figure>
+</div>
+</section>
+
+<section class="faq">
+<h2>Questions and answers</h2>
+<h3>How do I use a SOCKS5 proxy for the whole system on Linux?</h3>
+<p>Install ProxyWall, enter the proxy address and press connect. Every program is captured by the firewall; nothing has to be configured per application.</p>
+<h3>Does it work with VLESS, VMess, Trojan, Shadowsocks or SSH servers?</h3>
+<p>Yes, directly: paste the share link, or fill in the SSH form. See <a href="https://github.com/ArefMousakhani/proxywall/blob/main/README.md#other-protocols-ssh-vless-vmess-trojan-shadowsocks">Other protocols</a>.</p>
+<h3>Does it work with another client such as sing-box, NekoRay or <code>ssh -D</code>?</h3>
+<p>Yes. Anything that offers a SOCKS5 or HTTP proxy port works. If that client runs on the <em>same</em> computer, add its remote server's IP address to the bypass list (see <a href="https://github.com/ArefMousakhani/proxywall/blob/main/README.md#limitations">Limitations</a>).</p>
+<h3>Is ProxyWall a VPN?</h3>
+<p>No. It does not encrypt anything by itself and it carries TCP and DNS, not all IP traffic. It gives a proxy the two things people usually want from a VPN client: system-wide capture and a kill switch.</p>
+<h3>What happens when the proxy goes down?</h3>
+<p>Connections fail immediately and stay blocked until the proxy answers again. Traffic is never sent directly.</p>
+<h3>Can I make sure I never appear with an IP address from a certain country?</h3>
+<p>Yes: add it under <em>Blocked countries</em>. Traffic is held until the exit country is known and blocked while it is on your list. Read <a href="https://github.com/ArefMousakhani/proxywall/blob/main/README.md#blocked-countries">Blocked countries</a> for the exact guarantee.</p>
+<h3>Can some sites skip the proxy?</h3>
+<p>Yes: add domains (<code>*.ir</code>), addresses or networks to the bypass list.</p>
+<h3>Does it work on GNOME, KDE, Wayland?</h3>
+<p>The service and the command line work everywhere. The window is GTK 3 and runs on any desktop; the tray icon needs XApp (Cinnamon, MATE, Xfce) or AppIndicator support.</p>
+</section>
+</main>
+<footer class="wrap">
+<p><a href="https://github.com/ArefMousakhani/proxywall/blob/main/LICENSE">MIT licence</a></p>
+<ul>
+<li><a href="https://github.com/ArefMousakhani/proxywall/blob/main/README.md">README</a></li>
+<li><a href="https://github.com/ArefMousakhani/proxywall/blob/main/docs/CONFIGURATION.md">Configuration</a></li>
+<li><a href="https://github.com/ArefMousakhani/proxywall/blob/main/docs/TROUBLESHOOTING.md">Troubleshooting</a></li>
+<li><a href="https://github.com/ArefMousakhani/proxywall/blob/main/SECURITY.md">Security</a></li>
+<li><a href="https://github.com/ArefMousakhani/proxywall/blob/main/CHANGELOG.md">Changelog</a></li>
+<li><a href="https://github.com/ArefMousakhani/proxywall/releases">Releases</a></li>
+<li><a href="https://github.com/ArefMousakhani/proxywall/issues">Issues</a></li>
+</ul>
+</footer>
+</body>
+</html>
